@@ -1,0 +1,357 @@
+/* Animations et interactions de la page d'accueil, posées par-dessus style.css.
+   Tout dépend de la classe « anim » sur <html>, mise seulement si la personne n'a pas demandé
+   à réduire les mouvements : sans elle (ou sans JavaScript), la page reste exactement la v1, immobile. */
+
+:root { --out: cubic-bezier(.16, 1, .3, 1); /* départ vif, arrivée très douce */ }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.anim main { overflow-x: clip; }
+
+/* --- 1. Apparitions : chaque bloc monte de quelques pixels en apparaissant ---
+   Le délai (--d) est réglé par le script : les éléments d'une même liste arrivent en vague. */
+.anim :is(.hero .lead, .hero .cta, .hero .meta, .intro > p:not(.eyebrow), .points li, .steps li, .dock-shot, .mac-cta .cta, .mac-cta .meta, details) {
+  opacity: 0; translate: 0 26px;
+  transition: opacity .9s var(--out) var(--d, 0ms), translate 1s var(--out) var(--d, 0ms), color .7s var(--out);
+}
+.anim :is(.hero .lead, .hero .cta, .hero .meta, .intro > p:not(.eyebrow), .points li, .steps li, .dock-shot, .mac-cta .cta, .mac-cta .meta, details).seen { opacity: 1; translate: none; }
+/* Les cartes des fonctions gardent leur petit saut au survol */
+.anim .grid li { opacity: 0; translate: 0 26px; transition: opacity .9s var(--out) var(--d, 0ms), translate 1s var(--out) var(--d, 0ms), transform .32s var(--ease); }
+.anim .grid li.seen { opacity: 1; translate: none; }
+
+/* Titres : les mots arrivent un par un, en sortant d'un léger flou */
+.anim :is(h1, h2):not(.mots) { visibility: hidden; }
+.anim .w { display: inline-block; opacity: 0; translate: 0 .42em; filter: blur(8px); transition: opacity .8s var(--out), translate 1s var(--out), filter .8s var(--out); transition-delay: calc(var(--d0, 80ms) + var(--w) * 45ms); }
+.anim .seen .w { opacity: 1; translate: none; filter: none; }
+
+/* Petits titres en pixels : ils se tapent lettre par lettre, avec un curseur carré */
+.anim .eyebrow:not(.ready) { visibility: hidden; }
+.anim .eyebrow .ch { visibility: hidden; }
+.anim .eyebrow .ch.on { visibility: visible; }
+.caret { display: inline-block; width: .5em; height: .95em; margin: 0 -.58em 0 .08em; vertical-align: -.12em; background: currentColor; visibility: hidden; }
+.typing .caret { visibility: visible; }
+.typed .caret { animation: blink .9s steps(1) 3 forwards; }
+@keyframes blink { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* Les grandes images : la scène monte et se pose, les fenêtres glissent depuis leur côté */
+.anim .stage { opacity: 0; translate: 0 60px; scale: .97; transition: opacity 1.1s var(--out), translate 1.3s var(--out), scale 1.3s var(--out), background-color .7s var(--out); }
+.anim .stage.seen { opacity: 1; translate: none; scale: none; }
+.anim .window { opacity: 0; translate: 64px 0; rotate: 1.5deg; transition: opacity 1s var(--out), translate 1.2s var(--out), rotate 1.2s var(--out), transform .8s var(--out); }
+.anim .split.reverse .window { translate: -64px 0; rotate: -1.5deg; }
+.anim .window.seen { opacity: 1; translate: none; rotate: none; }
+.anim .dock-shot img { transition: translate .5s var(--out); }
+.anim .dock-shot:hover img { translate: 0 -6px; }
+
+/* --- 2. Inclinaison : la scène et les fenêtres penchent un peu vers la souris --- */
+.anim .stage img { transform: perspective(1600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .8s var(--out), opacity .6s var(--out); }
+.anim .window { transform: perspective(1600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+/* --- 3. Le motif de pixels : dessiné par le script, il se pose au chargement et s'allume sous la souris --- */
+.stage { --pix: var(--soft); --pix-hot: var(--accent); }
+.dark .stage { --pix: var(--night-3); --pix-hot: var(--night-accent); }
+.pix-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.stage.has-field::before { display: none; }
+
+/* --- 4. Cartes : une lumière douce suit la souris, l'icône bouge au survol --- */
+.anim :is(.points li, .grid li) { background: radial-gradient(260px circle at var(--mx, -400px) var(--my, -400px), rgba(255, 255, 255, .8), transparent 70%), var(--surface); }
+.anim .grid li:hover { background: radial-gradient(260px circle at var(--mx, -400px) var(--my, -400px), rgba(255, 255, 255, .7), transparent 70%), var(--soft); }
+.anim :is(.points li, .grid li):hover .ic::after { animation: wiggle .7s var(--out); }
+@keyframes wiggle { 0% { rotate: 0deg; scale: 1; } 30% { rotate: -14deg; scale: 1.18; } 60% { rotate: 8deg; } 100% { rotate: 0deg; scale: 1; } }
+
+/* Étapes d'installation : les numéros arrivent en tournant, l'un après l'autre */
+.anim .steps .n { opacity: 0; scale: .4; rotate: -90deg; transition: opacity .4s var(--out), scale .8s var(--out), rotate .8s var(--out); transition-delay: calc(var(--d, 0ms) + 220ms); }
+.anim .steps li.seen .n { opacity: 1; scale: 1; rotate: 0deg; }
+
+/* --- 5. Boutons : ils se laissent attirer par la souris, la flèche de téléchargement descend --- */
+.anim .pill.big { translate: var(--tx, 0px) var(--ty, 0px); transition: transform .32s var(--ease), box-shadow .32s var(--ease), translate .5s var(--out); }
+.anim .pill:hover .ic.dl { animation: drop .7s var(--out); }
+@keyframes drop { 0% { translate: 0 0; } 35% { translate: 0 4px; } 100% { translate: 0 0; } }
+
+/* --- 6. Bandeau : barre d'avancement et section en cours --- */
+.top { transition: box-shadow .4s var(--out); }
+.top.scrolled { box-shadow: 0 1px 0 var(--surface); }
+.top .progress { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.anim .top nav { position: relative; isolation: isolate; }
+.top .spy { position: absolute; z-index: -1; top: 50%; left: 0; height: 34px; margin-top: -17px; width: var(--sw, 0px); translate: var(--sx, 0px) 0; border-radius: 999px; background: var(--surface); opacity: 0; transition: translate .5s var(--out), width .5s var(--out), opacity .3s var(--out); }
+.top .spy.on { opacity: 1; }
+.top nav a.here { color: var(--ink) !important; }
+
+/* --- 7. Espaces : Pro (clair) en arrivant, Perso (sombre) en descendant. La nuit s'étend en cercle depuis le bouton Perso. --- */
+.dark.bascule { position: relative; isolation: isolate; background: var(--ground); color: var(--ink); transition: color .6s var(--out); }
+.dark.bascule .nuit { position: absolute; inset: 0; z-index: -1; background: var(--night); clip-path: circle(0px at var(--cx, 50%) var(--cy, 0px)); transition: clip-path 1.1s var(--out); }
+.dark.bascule.perso .nuit { clip-path: circle(var(--cr, 150vmax) at var(--cx, 50%) var(--cy, 0px)); }
+.dark.bascule.perso { color: var(--night-ink); }
+.dark.bascule .eyebrow { color: var(--accent); transition: color .6s var(--out); }
+.dark.bascule.perso .eyebrow { color: var(--night-accent); }
+.dark.bascule .intro p:not(.eyebrow) { color: var(--muted); }
+.dark.bascule.perso .intro p:not(.eyebrow) { color: #A9B3D9; }
+.dark.bascule .stage { background: var(--surface); --pix: var(--soft); --pix-hot: var(--accent); }
+.dark.bascule.perso .stage { background: var(--night-2); --pix: var(--night-3); --pix-hot: var(--night-accent); }
+.anim .dark .stage { display: grid; }
+.anim .dark .stage img { grid-area: 1 / 1; }
+.dark.bascule .stage img:not(.alt), .dark.bascule.perso .stage img.alt { opacity: 0; }
+.dark.bascule .stage img.alt, .dark.bascule.perso .stage img:not(.alt) { opacity: 1; }
+
+.switch { position: relative; display: inline-flex; margin-top: 30px; padding: 4px; border-radius: 999px; background: var(--surface); isolation: isolate; transition: opacity .9s var(--out) var(--d, 0ms), translate 1s var(--out) var(--d, 0ms), background-color .6s var(--out); }
+.anim .switch { opacity: 0; translate: 0 26px; }
+.anim .switch.seen { opacity: 1; translate: none; }
+.switch button { display: inline-flex; align-items: center; gap: 9px; padding: 10px 20px; border: 0; border-radius: 999px; background: none; color: inherit; font: 600 16px/1 'Bricolage', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: color .5s var(--out); }
+.switch button[aria-pressed="true"] { color: #FFFFFF; }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.switch .knob { position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 0; width: var(--kw, 0px); translate: var(--kx, 0px) 0; border-radius: 999px; background: var(--ink); transition: translate .55s var(--out), width .55s var(--out), background-color .6s var(--out); }
+.perso .switch { background: var(--night-2); }
+.perso .switch .knob { background: var(--night-ink); }
+.perso .switch button[aria-pressed="true"] { color: var(--night); }
+.perso .switch button:focus-visible { outline-color: var(--night-accent); }
+
+/* --- Réglages : six photos empilées, une par thème ; des boutons invisibles sur les cartes de thème --- */
+.window.themes-on { display: grid; }
+.window.themes-on > img { grid-area: 1 / 1; opacity: 0; transition: opacity .5s var(--out); }
+.window.themes-on > img.on { opacity: 1; }
+.window.themes-on::before { z-index: 1; }
+/* Petit écran : les trois points de fenêtre recouvriraient le titre de la photo */
+@media (max-width: 600px) { .window::before { display: none; } }
+.th-hit { position: absolute; z-index: 1; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
+.th-hit:hover { background: rgba(255, 255, 255, .12); }
+.th-hit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Le curseur de démonstration */
+.fake-cursor { position: absolute; z-index: 2; left: 70%; top: 85%; width: 26px; height: 26px; margin: -3px 0 0 -6px; pointer-events: none; opacity: 0; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); transition: left .85s var(--out), top .85s var(--out), opacity .4s var(--out), scale .15s var(--out); }
+.fake-cursor.on { opacity: 1; }
+.fake-cursor.press { scale: .82; }
+.try { display: flex; align-items: center; gap: 10px; margin: 22px 0 0; font-size: 16px; font-weight: 550; color: var(--accent); transition: opacity .9s var(--out) var(--d, 0ms), translate 1s var(--out) var(--d, 0ms); }
+.anim .try { opacity: 0; translate: 0 20px; }
+.anim .try.seen { opacity: 1; translate: none; }
+
+/* --- Fin de la section Installer : le Mac, avec Eko à l'écran, et le bouton --- */
+.mac-cta { position: relative; margin: 72px 0 0; padding: 64px 4% 56px; border-radius: 32px; background: var(--ground); text-align: center; overflow: hidden; --pix: var(--surface); --pix-hot: var(--accent); }
+.mac { position: relative; z-index: 1; width: min(860px, 100%); margin: 0 auto; aspect-ratio: 4 / 3; }
+.mac-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* L'écran : sa place exacte dans la photo du Mac (mesurée), un peu débordante pour ne laisser aucun liseré */
+.mac-screen { position: absolute; left: 19.75%; top: 16.15%; width: 60.5%; height: 52.17%; background: #000; overflow: hidden; display: grid; }
+.mac-screen:not(.eko) img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .9s var(--out); }
+.mac-screen:not(.eko) img.on { opacity: 1; }
+.anim .mac:not(.lit) .mac-screen img.on { opacity: 0; }
+.mac-cta .cta { position: relative; z-index: 1; margin-top: 8px; }
+.mac-cta .haze { inset: 4% 4% 22%; }
+.mac-cta .meta { position: relative; z-index: 1; }
+.anim .mac { opacity: 0; translate: 0 70px; scale: .96; transition: opacity 1.1s var(--out), translate 1.3s var(--out), scale 1.3s var(--out); }
+.anim .mac.seen { opacity: 1; translate: none; scale: none; }
+
+/* --- 8. Questions : la réponse se déplie en douceur (navigateurs récents) --- */
+@supports (interpolate-size: allow-keywords) {
+  .anim { interpolate-size: allow-keywords; }
+  .anim details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .45s var(--out), opacity .4s var(--out), content-visibility .45s allow-discrete; }
+  .anim details[open]::details-content { block-size: auto; opacity: 1; }
+}
+.anim summary { transition: color .32s var(--ease); }
+.anim summary:hover { color: var(--accent); }
+
+/* Écrans étroits : les fenêtres montent au lieu de glisser de côté */
+@media (max-width: 980px) {
+  .anim .window, .anim .split.reverse .window { translate: 0 40px; rotate: none; }
+}
+
+
+/* ===================================================================================
+   9. Ouverture « Vitrine » : l'icône, le dernier mot du titre dans une pastille qui change,
+      et une grande fenêtre d'Eko qui grandit au défilement jusqu'à toute la largeur.
+   =================================================================================== */
+.hero-icon { display: block; width: 96px; height: 96px; margin: 0 auto 2px; }
+.anim .hero-icon { opacity: 0; scale: .5; rotate: -14deg; transition: opacity .6s var(--out), scale 1.1s var(--out), rotate 1.1s var(--out); }
+.anim .hero-icon.seen { opacity: 1; scale: 1; rotate: 0deg; }
+.hero-icon:hover { animation: wiggle .7s var(--out); }
+
+/* La pastille : en Pixelify, sur la surface lavande, avec l'icône du mot */
+.chip { display: inline-flex; align-items: center; padding: .1em .36em .14em .3em; border-radius: 999px; background: var(--surface); color: var(--accent); vertical-align: .06em; font: 400 .8em/1.1 'Pixelify', monospace; letter-spacing: 0; white-space: nowrap; }
+.words { display: inline-grid; justify-items: center; }
+.words > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .26em; }
+.words .ic { width: .72em; height: .72em; }
+.words > span:not(:first-child) { visibility: hidden; }
+.anim .words > span { visibility: visible; opacity: 0; animation: word 9s infinite; }
+.anim .words > span:nth-child(2) { animation-delay: 3s; }
+.anim .words > span:nth-child(3) { animation-delay: 6s; }
+@keyframes word { 0% { opacity: 0; translate: 0 .35em; filter: blur(6px); } 4%, 31% { opacity: 1; translate: none; filter: none; } 35%, 100% { opacity: 0; translate: 0 -.35em; filter: blur(6px); } }
+.anim h1 .chip { opacity: 0; scale: .7; transition: opacity .7s var(--out) .3s, scale 1s var(--out) .3s; }
+.anim h1.seen .chip { opacity: 1; scale: 1; }
+
+/* La fenêtre qui grandit : posée sur toute la largeur, réduite par le script (--s), arrondie tant qu'elle est petite */
+.hero { padding-top: 40px; padding-bottom: 24px; overflow-x: clip; }
+.grow { margin: 50px 0 0; }
+.anim .grow { margin-inline: calc(50% - 50vw); }
+.grow-win { position: relative; overflow: hidden; border-radius: var(--r, 20px); box-shadow: 0 0 0 1px rgba(0, 24, 72, .08), 0 60px 120px -50px rgba(0, 24, 72, .5); will-change: transform; }
+.grow-win img { width: 100%; }
+/* Elle ne va plus jusqu'aux bords : elle s'arrête à 1320 px (en gardant des marges), pour un agrandissement plus doux */
+.anim .grow-win { width: min(calc(100% - 48px), 1320px); margin-inline: auto; transform-origin: 50% 0; transform: scale(var(--s, .85)); }
+@media (max-width: 980px) { .anim .grow-win { width: 100%; } }
+/* Les trois boutons de la fenêtre, à leur vraie place sur un écran de Mac */
+.grow-win::before { content: ''; position: absolute; z-index: 1; top: 11px; left: 20px; width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; box-shadow: 20px 0 #FEBC2E, 40px 0 #28C840; }
+.anim .grow-win { opacity: 0; translate: 0 70px; transition: opacity 1.1s var(--out), translate 1.3s var(--out); }
+.anim .grow-win.seen { opacity: 1; translate: none; }
+
+/* --- Sommaire flottant : il apparaît après l'ouverture et suit la lecture --- */
+.toc { position: fixed; z-index: 9; left: 50%; bottom: 22px; max-width: calc(100vw - 24px); translate: -50% 160%; opacity: 0; transition: translate .6s var(--out), opacity .4s var(--out); }
+.toc.on { translate: -50% 0; opacity: 1; }
+.toc-in { position: relative; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 0 0 1px rgba(0, 24, 72, .08), 0 18px 40px -18px rgba(0, 24, 72, .45); overflow-x: auto; scrollbar-width: none; isolation: isolate; }
+.toc-in::-webkit-scrollbar { display: none; }
+.toc a:not(.pill) { position: relative; flex: 0 0 auto; padding: 9px 16px; border-radius: 999px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; transition: color .4s var(--out); }
+.toc a:not(.pill):hover, .toc a.here { color: var(--ink); }
+.toc .pill { flex: 0 0 auto; margin-left: 6px; }
+.toc-knob { position: absolute; z-index: -1; top: 6px; bottom: 6px; left: 0; width: var(--kw, 0px); translate: var(--kx, 0px) 0; border-radius: 999px; background: var(--surface); opacity: 0; transition: translate .5s var(--out), width .5s var(--out), opacity .3s var(--out); }
+.toc-knob.on { opacity: 1; }
+.toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ===================================================================================
+   10. Scènes : le Mac reste à l'écran pendant que les trois points défilent.
+       Son écran est un Eko dessiné (deux pages, le dock, les cartes) qui change avec le point.
+   =================================================================================== */
+.seq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 48px; }
+.seq > .intro { grid-column: 1; grid-row: 1; }
+.seq-visual { position: sticky; top: max(90px, calc(50vh - 270px)); grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.seq-visual .mac { width: 100%; }
+.seq-visual .haze { inset: 0 -4% 10%; }
+.seq-steps { grid-column: 1; grid-row: 2; list-style: none; margin: 48px 0 0; padding: 0; }
+.seq-steps li { display: flex; gap: 16px; padding: 22px 0; }
+.seq-steps .ic { position: relative; flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; background: var(--surface); color: var(--accent); -webkit-mask: none; mask: none; transition: background-color .5s var(--out), color .5s var(--out); }
+.seq-steps .ic::after { content: ''; position: absolute; inset: 13px; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.seq-steps b { display: block; margin: 8px 0 6px; font-size: 22px; letter-spacing: -.01em; }
+.seq-steps span { display: block; color: var(--muted); font-size: 17px; line-height: 1.5; max-width: 26em; }
+/* Avec les animations : chaque point prend la hauteur d'un écran ; celui du milieu est allumé */
+.anim .seq-steps li { min-height: 58vh; align-items: center; opacity: .28; transition: opacity .6s var(--out); }
+.anim .seq-steps li:last-child { min-height: 50vh; }
+.anim .seq-steps li.on { opacity: 1; }
+.anim .seq-steps li.on .ic { background: var(--accent); color: #FFFFFF; }
+.anim .seq-visual .mac { opacity: 0; translate: 0 60px; transition: opacity 1.1s var(--out), translate 1.3s var(--out); }
+.anim .seq-visual .mac.seen { opacity: 1; translate: none; }
+
+/* La brume : trois taches floues aux couleurs d'Eko, qui bougent doucement */
+.haze { position: absolute; z-index: 0; inset: 0; filter: blur(64px); pointer-events: none; }
+.haze i { position: absolute; border-radius: 50%; }
+.haze i:nth-child(1) { left: 6%; top: 16%; width: 48%; height: 62%; background: #8194FF; opacity: .55; }
+.haze i:nth-child(2) { right: 4%; top: 6%; width: 46%; height: 60%; background: #D6DBFF; }
+.haze i:nth-child(3) { left: 32%; bottom: 0; width: 40%; height: 46%; background: #FE6948; opacity: .32; }
+.anim .haze i { animation: drift 16s ease-in-out infinite alternate; }
+.anim .haze i:nth-child(2) { animation-duration: 21s; animation-direction: alternate-reverse; }
+.anim .haze i:nth-child(3) { animation-duration: 13s; }
+@keyframes drift { 0% { translate: 0 0; scale: 1; } 50% { translate: 6% -5%; scale: 1.08; } 100% { translate: -5% 4%; scale: .95; } }
+.anim .haze { opacity: 0; transition: opacity 1.6s var(--out); }
+.anim .seen > .haze, .anim .mac.seen ~ .haze, .anim .seq-visual:has(.mac.seen) > .haze, .anim .mac-cta.seen > .haze { opacity: 1; }
+
+/* L'écran dessiné. Toutes les mesures en cqw (centièmes de la largeur de l'écran) : il garde ses proportions à toutes les tailles. */
+.mac-screen.eko { display: block; container-type: inline-size; background: #E9ECFF; color: #001848; font-family: 'Bricolage', ui-sans-serif, system-ui, sans-serif; transition: background-color .6s var(--out); }
+.eko > * { position: absolute; }
+.eko-pages { left: 1.2cqw; right: 1.2cqw; top: 3.4cqw; bottom: 9.6cqw; display: grid; grid-template-columns: 1fr 1fr; gap: .9cqw; transition: opacity .5s var(--out), filter .5s var(--out); }
+.eko-page { position: relative; display: flex; flex-direction: column; gap: 1.1cqw; padding: 2cqw; border-radius: 1.4cqw; background: #FFFFFF; overflow: hidden; transition: background-color .6s var(--out); }
+.eko-page .app { display: grid; place-items: center; width: 3.6cqw; height: 3.6cqw; margin-bottom: .6cqw; border-radius: 1cqw; background: var(--c); color: #FFFFFF; font: 700 1.7cqw/1 'Bricolage', sans-serif; font-style: normal; }
+.eko-page .sk { display: block; height: 1cqw; border-radius: 99px; background: #E9ECFF; }
+.eko-page .w4 { width: 40%; } .eko-page .w5 { width: 52%; } .eko-page .w6 { width: 64%; } .eko-page .w7 { width: 74%; } .eko-page .w8 { width: 86%; }
+.eko-page .blk { display: block; flex: 1 1 0; min-height: 0; border-radius: 1cqw; background: linear-gradient(135deg, #EFE9FF, #E9ECFF); }
+.eko-page .b2 { flex: .6 1 0; background: linear-gradient(135deg, #FFE9E3, #F3F5FF); }
+.eko-page .b3 { background: #F3F5FF; }
+/* Le soir : une seule page, une vidéo */
+.eko-page .vid { display: none; }
+.eko-veil { inset: 0; background: rgba(6, 10, 28, .34); -webkit-backdrop-filter: blur(.5cqw); backdrop-filter: blur(.5cqw); opacity: 0; transition: opacity .5s var(--out); }
+.eko-cards { left: 3%; width: 94%; top: 50%; translate: 0 -62%; opacity: 0; scale: .9; transition: opacity .5s var(--out), scale .7s var(--out); }
+.eko-keys { left: 50%; top: 6cqw; display: flex; gap: .8cqw; translate: -50% 0; opacity: 0; scale: .6; transition: opacity .4s var(--out), scale .6s var(--out); }
+.eko-keys i { display: grid; place-items: center; min-width: 5cqw; height: 5cqw; padding: 0 1cqw; border-radius: 1.2cqw; background: #FFFFFF; color: #001848; box-shadow: 0 .4cqw 0 #C9CFF0; font: 600 2.4cqw/1 'Bricolage', sans-serif; font-style: normal; }
+.eko-dock { left: 50%; bottom: 1.4cqw; display: flex; align-items: center; gap: 1cqw; padding: .7cqw 1.6cqw .7cqw .7cqw; border-radius: 99px; background: #FFFFFF; translate: -50% 0; box-shadow: 0 .4cqw 1.8cqw rgba(0, 24, 72, .14); white-space: nowrap; transition: translate .5s var(--out), scale .5s var(--out), box-shadow .5s var(--out), background-color .6s var(--out); transform-origin: 50% 100%; }
+.eko-pill { display: flex; align-items: center; gap: 1cqw; padding: .7cqw 2cqw .7cqw 1.3cqw; border-radius: 99px; background: #001848; color: #FFFFFF; transition: background-color .6s var(--out), color .6s var(--out); }
+.eko-pill .dot { width: .9cqw; height: .9cqw; border-radius: 50%; background: #8194FF; }
+.eko-name b { display: block; font-size: 1.6cqw; line-height: 1.1; }
+.eko-name small { display: block; font-size: 1.05cqw; line-height: 1.2; opacity: .8; }
+.eko-tiles { display: flex; gap: .8cqw; }
+.eko-tiles i { display: grid; place-items: center; width: 4.2cqw; height: 4.2cqw; border-radius: 1.2cqw; background: var(--c); color: #FFFFFF; font: 700 1.7cqw/1 'Bricolage', sans-serif; font-style: normal; transition: background-color .5s var(--out); }
+.eko-tiles i:first-child { box-shadow: 0 0 0 .25cqw #FFFFFF, 0 0 0 .5cqw #2746FC; }
+.eko-sep { width: 1px; height: 3.4cqw; background: #D6DBFF; }
+.eko-tool { width: 1.5cqw; height: 1.5cqw; color: #4A5A84; }
+.eko-tool.back { rotate: 180deg; }
+.eko-clock { position: relative; text-align: right; }
+.eko-clock b { display: block; font: 400 2.2cqw/1 'Pixelify', monospace; }
+.eko-clock small { display: block; margin-top: .3cqw; font-size: 1.05cqw; color: #4A5A84; font-weight: 600; }
+.eko-clock::after { content: ''; position: absolute; inset: -.9cqw -1.2cqw; border-radius: 1.4cqw; box-shadow: 0 0 0 .3cqw #FE6948; opacity: 0; transition: opacity .4s var(--out); }
+.eko-cursor { width: 3.2cqw; left: 46%; top: 40%; opacity: 0; filter: drop-shadow(0 .2cqw .3cqw rgba(0, 0, 0, .3)); transition: left .8s var(--out), top .8s var(--out), opacity .3s var(--out); }
+
+/* Étape 1 : l'heure. Le dock annonce Détente à 19:00 ; à l'heure dite, Eko bascule dans la scène du soir. */
+.seq-visual[data-step="0"] .eko-clock::after { opacity: 1; animation: ping 1.6s var(--out) infinite; }
+@keyframes ping { 0%, 100% { box-shadow: 0 0 0 .3cqw #FE6948; } 50% { box-shadow: 0 0 0 .3cqw #FE6948, 0 0 0 1.4cqw rgba(254, 105, 72, .18); } }
+.eko.night { background: #060A1C; color: #E9ECFF; }
+.eko.night .eko-pages { grid-template-columns: 1fr; }
+.eko.night .eko-page { background: #0C1330; }
+.eko.night .eko-page:nth-child(2) { display: none; }
+.eko.night .eko-page .sk, .eko.night .eko-page .blk { display: none; }
+.eko.night .eko-page .vid { position: relative; display: grid; place-items: center; flex: 1 1 0; border-radius: 1.2cqw; background: radial-gradient(120% 90% at 30% 20%, #3A2A6B, #1A2350 55%, #0C1330); }
+.eko.night .eko-page .vid::after { content: ''; width: 0; height: 0; border-style: solid; border-width: 2.4cqw 0 2.4cqw 4cqw; border-color: transparent transparent transparent rgba(255, 255, 255, .85); margin-left: .8cqw; }
+.eko.night .eko-page .vline { display: block; height: 1cqw; width: 46%; border-radius: 99px; background: #1A2350; }
+.eko-page .vline { display: none; }
+.eko.night .eko-dock { background: #0C1330; box-shadow: 0 0 0 1px #1A2350, 0 .4cqw 1.8cqw rgba(0, 0, 0, .4); }
+.eko.night .eko-pill { background: #E9ECFF; color: #001848; }
+.eko.night .eko-pill .dot { background: #2746FC; }
+.eko.night .eko-tiles i:first-child { box-shadow: 0 0 0 .25cqw #0C1330, 0 0 0 .5cqw #8194FF; }
+.eko.night .eko-sep { background: #1A2350; }
+.eko.night .eko-tool, .eko.night .eko-clock small { color: #A9B3D9; }
+.eko.night .eko-clock small { display: none; }
+
+/* Étape 2 : Cmd+K. Un voile, les touches, puis les scènes en grandes cartes. */
+.seq-visual[data-step="1"] .eko-veil { opacity: 1; }
+.seq-visual[data-step="1"] .eko-keys { opacity: 1; scale: 1; }
+.seq-visual[data-step="1"] .eko-cards { opacity: 1; scale: 1; transition-delay: .25s; }
+.seq-visual[data-step="1"] .eko-pages { filter: blur(.3cqw); }
+
+/* Étape 3 : le dock. Il se cache, la souris touche le bord, il ressort. */
+.seq-visual[data-step="2"] .eko-pages { opacity: .5; }
+.seq-visual[data-step="2"] .eko-dock { scale: 1.1; box-shadow: 0 0 0 .35cqw #2746FC, 0 .8cqw 2.4cqw rgba(0, 24, 72, .22); }
+.seq-visual[data-step="2"] .eko.dock-away .eko-dock { translate: -50% 160%; }
+.seq-visual[data-step="2"] .eko-cursor.on { opacity: 1; }
+
+/* ===================================================================================
+   11. Fonctions : quatre grands chiffres, puis quatre cartes
+   =================================================================================== */
+.band.center .intro { text-align: center; }
+.band.center h2 { margin-inline: auto; }
+.stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); margin: 64px 0 0; padding: 0; }
+.stats li { padding: 8px 28px 8px; border-left: 1px solid var(--soft); }
+.stats li:first-child { border-left: 0; padding-left: 0; }
+.stats .num { margin: 0 0 18px; font-size: 22px; font-weight: 650; color: var(--ink); line-height: 1; white-space: nowrap; }
+.stats .num b { display: inline-block; margin-right: 6px; font: 400 clamp(64px, 7vw, 104px)/.9 'Pixelify', monospace; color: var(--accent); letter-spacing: -.02em; vertical-align: -.06em; }
+.stats li > b { display: block; font-size: 19px; margin-bottom: 6px; }
+.stats li > span { display: block; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.anim .stats li { opacity: 0; translate: 0 26px; transition: opacity .9s var(--out) var(--d, 0ms), translate 1s var(--out) var(--d, 0ms); }
+.anim .stats li.seen { opacity: 1; translate: none; }
+#tout .grid { margin-top: 56px; }
+
+/* ===================================================================================
+   12. Réglages : une grande fenêtre au centre, et les thèmes en pastilles de couleur
+   =================================================================================== */
+.closer { background: var(--ground); text-align: center; }
+.closer .intro p:not(.eyebrow), .closer h2 { margin-inline: auto; }
+.closer .try { justify-content: center; }
+.closer .window { max-width: 900px; margin: 56px auto 0; }
+.anim .closer .window { translate: 0 60px; rotate: none; scale: .97; }
+.anim .closer .window.seen { translate: none; scale: none; }
+.swatches { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.sw { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--a) 0 30%, var(--g) 32%); box-shadow: inset 0 0 0 1px rgba(0, 24, 72, .16); cursor: pointer; transition: scale .3s var(--out), box-shadow .3s var(--out); }
+.sw:hover { scale: 1.12; }
+.sw[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgba(0, 24, 72, .16), 0 0 0 3px var(--ground), 0 0 0 5px var(--ink); }
+.sw:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.sw-name { margin: 16px 0 0; font: 400 18px/1 'Pixelify', monospace; color: var(--muted); }
+.anim .swatches, .anim .sw-name { opacity: 0; translate: 0 20px; transition: opacity .9s var(--out) .2s, translate 1s var(--out) .2s; }
+.anim .swatches.seen, .anim .sw-name.seen { opacity: 1; translate: none; }
+
+/* Écrans moyens et petits */
+@media (max-width: 980px) {
+  .seq { grid-template-columns: 1fr; }
+  .seq-visual { grid-column: 1; grid-row: 2; top: 64px; z-index: 2; margin: 40px -24px 0; padding: 12px 24px 16px; background: var(--ground); }
+  .seq-steps { grid-row: 3; margin-top: 8px; }
+  .anim .seq-steps li { min-height: 36vh; }
+  .anim .seq-steps li:last-child { min-height: 30vh; }
+  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 44px; }
+  .stats li:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 640px) {
+  .hero-icon { width: 88px; height: 88px; }
+  .grow { margin-top: 44px; }
+  .grow-win::before { display: none; }
+  .seq-visual { top: 60px; }
+  .seq-steps b { font-size: 20px; }
+  .stats { grid-template-columns: 1fr; }
+  .stats li, .stats li:nth-child(3) { padding: 0 0 0; border-left: 0; }
+  .toc { bottom: 14px; }
+  .toc .pill { display: none; }
+}

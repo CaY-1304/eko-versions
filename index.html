@@ -12,6 +12,16 @@
   <link rel="icon" href="images/favicon.png">
   <link rel="preload" href="polices/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animations.css">
+  <script>
+    // Animations : seulement si la personne n'a pas demandé à réduire les mouvements.
+    // Filet : si le script des animations ne se charge pas, tout redevient visible.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('anim');
+      setTimeout(() => { if (!window.ekoAnim) document.documentElement.classList.remove('anim'); }, 2500);
+    }
+  </script>
+  <script src="animations.js" defer></script>
 </head>
 <body>
   <!-- Page d'accueil d'Eko : un seul fichier, sans outil de suivi ni police chargée ailleurs.
@@ -30,8 +40,9 @@
   <main>
     <!-- Ouverture -->
     <section class="hero">
+      <img class="hero-icon" src="images/icone.png" alt="" width="96" height="96">
       <p class="eyebrow">Navigateur pour Mac</p>
-      <h1>Un navigateur rangé<br>comme ta journée.</h1>
+      <h1>Un navigateur rangé<br>comme <span class="chip"><span class="sr-only">ta journée.</span><span class="words" aria-hidden="true"><span><i class="ic" style="--i: url(icones/clock.svg)"></i>ta journée</span><span><i class="ic" style="--i: url(icones/user-group.svg)"></i>tes comptes</span><span><i class="ic" style="--i: url(icones/sliders.svg)"></i>tes goûts</span></span></span></h1>
       <p class="lead">Eko range tes sites par <b>scènes</b> : une pour travailler, une pour créer, une pour souffler. Chacune avec ses apps, sa disposition et ses comptes. À l'heure dite, elle arrive toute seule.</p>
       <div class="cta">
         <a class="pill big" href="https://github.com/CaY-1304/eko-versions/releases/latest/download/Eko.dmg" data-dl>
@@ -39,26 +50,52 @@
         </a>
         <a class="link" href="#installer">Comment l'installer <i class="ic" style="--i: url(icones/arrow-right.svg)"></i></a>
       </div>
-      <p class="meta"><span data-version>Version 0.1.0</span> · <span data-size>159 Mo</span> · macOS 13 et plus, puces Apple · gratuit</p>
-      <p class="not-mac" hidden>Eko est fait pour les Mac à puce Apple (M1 et suivants). Tu peux le télécharger ici et l'ouvrir sur ton Mac.</p>
-      <figure class="stage">
-        <img src="images/cartes-clair.webp" width="2200" height="717" alt="Les scènes d'Eko en grandes cartes (Travail, Création, Visio, Détente), avec au-dessous le dock à deux étages : la scène en cours et ses apps.">
+      <p class="meta"><span data-version>Version 0.1.0</span> · Gratuit · Mac à puce Apple</p>
+      <!-- La grande fenêtre d'Eko : au défilement, elle grandit jusqu'à toute la largeur, comme si on entrait dans Eko -->
+      <figure class="grow">
+        <div class="grow-win"><img src="images/accueil-fond-clair.webp" width="2000" height="1250" alt="L'accueil d'Eko : grande heure en pixels, puis les réunions d'aujourd'hui et de demain, la première en cours, en orange."></div>
       </figure>
     </section>
 
-    <!-- Les scènes -->
+    <!-- Les scènes : le Mac reste à l'écran pendant que les trois points défilent ; son écran change avec eux -->
     <section class="band" id="scenes">
-      <div class="intro">
-        <p class="eyebrow">Scènes</p>
-        <h2>Une scène, c'est une situation de travail.</h2>
-        <p>Tes mails et ton agenda côte à côte pour la matinée. Tes outils de création l'après-midi. Tes vidéos le soir. Une scène retient ses apps, leur disposition (une page, ou deux côte à côte) et son espace. Tu passes de l'une à l'autre d'un geste, sans jamais perdre ta place.</p>
+      <div class="seq">
+        <div class="intro">
+          <p class="eyebrow">Scènes</p>
+          <h2>Une scène, c'est une situation de travail.</h2>
+          <p>Tes mails et ton agenda côte à côte pour la matinée. Tes outils de création l'après-midi. Tes vidéos le soir. Une scène retient ses apps, leur disposition (une page, ou deux côte à côte) et son espace. Tu passes de l'une à l'autre d'un geste, sans jamais perdre ta place.</p>
+        </div>
+        <div class="seq-visual" data-step="0">
+          <div class="haze" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="mac">
+            <!-- L'écran d'Eko, dessiné : deux pages, le dock, les cartes de Cmd+K. Il change avec le point en cours. -->
+            <div class="mac-screen eko" aria-hidden="true">
+              <div class="eko-pages">
+                <div class="eko-page"><i class="app" style="--c: #7A3FF2">D</i><i class="sk w7"></i><i class="sk w5"></i><i class="blk"></i><i class="blk b2"></i><i class="vid"></i><i class="vline"></i></div>
+                <div class="eko-page"><i class="app" style="--c: #001848">N</i><i class="sk w6"></i><i class="sk w8"></i><i class="sk w4"></i><i class="blk b3"></i></div>
+              </div>
+              <div class="eko-veil"></div>
+              <img class="eko-cards" src="images/cartes-seules.webp" width="2200" height="540" alt="" loading="lazy">
+              <span class="eko-keys"><i>⌘</i><i>K</i></span>
+              <div class="eko-dock">
+                <span class="eko-pill"><i class="dot"></i><span class="eko-name"><b>Création</b><small>Scène · Pro</small></span></span>
+                <span class="eko-tiles"><i style="--c: #7A3FF2">D</i><i style="--c: #001848">N</i><i style="--c: #FE6948">I</i></span>
+                <i class="eko-sep"></i>
+                <i class="ic eko-tool" style="--i: url(icones/house.svg)"></i><i class="ic eko-tool" style="--i: url(icones/magnifying-glass.svg)"></i><i class="ic eko-tool back" style="--i: url(icones/arrow-right.svg)"></i><i class="ic eko-tool" style="--i: url(icones/rotate.svg)"></i>
+                <i class="eko-sep"></i>
+                <span class="eko-clock"><b>18:59</b><small>Détente · 19:00</small></span>
+              </div>
+              <svg class="eko-cursor" viewBox="0 0 24 24"><path d="M5 2.5v17.2l4.3-4.1 2.9 6.6 2.8-1.2-2.9-6.5h6z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </div>
+            <img class="mac-frame" src="images/mac.webp" width="2000" height="1500" alt="" loading="lazy">
+          </div>
+        </div>
+        <ol class="seq-steps">
+          <li data-step="0"><i class="ic" style="--i: url(icones/clock.svg)"></i><div><b>Elles arrivent à l'heure</b><span>Donne une heure à une scène : à 9 h, Travail s'ouvre ; à 19 h, Détente. Le dock annonce la prochaine.</span></div></li>
+          <li data-step="1"><i class="ic" style="--i: url(icones/layer-group.svg)"></i><div><b>Cmd+K pour changer</b><span>Les scènes en grandes cartes, avec leurs vraies apps. Flèches, Entrée, ou un chiffre pour y aller directement.</span></div></li>
+          <li data-step="2"><i class="ic" style="--i: url(icones/bolt.svg)"></i><div><b>Un dock à deux étages</b><span>En bas, la scène et ses apps. Il se pose sur n'importe quel bord et peut se cacher tout seul.</span></div></li>
+        </ol>
       </div>
-      <ul class="points">
-        <li><i class="ic" style="--i: url(icones/clock.svg)"></i><div><b>Elles arrivent à l'heure</b><span>Donne une heure à une scène : à 9 h, Travail s'ouvre ; à 19 h, Détente. Le dock annonce la prochaine.</span></div></li>
-        <li><i class="ic" style="--i: url(icones/layer-group.svg)"></i><div><b>Cmd+K pour changer</b><span>Les scènes en grandes cartes, avec leurs vraies apps. Flèches, Entrée, ou un chiffre pour y aller directement.</span></div></li>
-        <li><i class="ic" style="--i: url(icones/bolt.svg)"></i><div><b>Un dock à deux étages</b><span>En bas, la scène et ses apps. Il se pose sur n'importe quel bord et peut se cacher tout seul.</span></div></li>
-      </ul>
-      <figure class="dock-shot"><img src="images/dock-clair.webp" width="1600" height="174" alt="Le dock d'Eko : la pastille de la scène Création, ses trois apps, puis l'accueil, la recherche, l'heure et la prochaine scène."></figure>
     </section>
 
     <!-- Les espaces -->
@@ -72,41 +109,43 @@
     </section>
 
     <!-- L'accueil -->
-    <section class="split">
+    <section class="split" id="accueil">
       <div class="intro">
         <p class="eyebrow">Accueil</p>
         <h2>Ta journée au premier coup d'œil.</h2>
         <p>L'heure, tes réunions du jour et du lendemain (avec « Rejoindre » pour celles qui ont une visio), tes scènes et tes favoris, sur l'image de ton choix. Relie ton Google Agenda : cinq minutes avant une visio, le dock l'annonce, et Eko te ramène à ta scène quand l'appel est fini.</p>
       </div>
-      <figure class="window"><img src="images/accueil-clair.webp" width="2000" height="1250" alt="L'accueil d'Eko : grande heure en pixels, puis les réunions d'aujourd'hui et de demain, la première en cours, en orange." loading="lazy"></figure>
+      <figure class="window"><img src="images/accueil-fond-sombre.webp" width="2000" height="1250" alt="L'accueil d'Eko dans un espace sombre : grande heure en pixels, puis les réunions d'aujourd'hui et de demain, la première en cours, en orange." loading="lazy"></figure>
     </section>
 
-    <!-- Tout le reste -->
-    <section class="band" id="tout">
+    <!-- Tout le reste : quatre chiffres, puis quatre cartes -->
+    <section class="band center" id="tout">
       <div class="intro">
         <p class="eyebrow">Et aussi</p>
         <h2>Épuré, mais pas vide.</h2>
       </div>
+      <ul class="stats">
+        <li><p class="num"><b data-to="2">2</b> doigts</p><b>Gestes</b><span>Deux doigts vers la droite pour revenir en arrière. Tire une page déjà en haut pour chercher.</span></li>
+        <li><p class="num"><b data-to="0" data-from="9">0</b> extension</p><b>Bloqueur de publicités</b><span>Intégré, sans extension. Une case pour le couper le temps d'une visite.</span></li>
+        <li><p class="num"><b data-to="30">30</b> min</p><b>Pages en veille</b><span>Une page oubliée depuis 30 minutes rend sa mémoire, et revient où tu l'avais laissée.</span></li>
+        <li><p class="num"><b data-to="1">1</b> barre</p><b>Une seule barre</b><span>Elle propose d'abord tes apps, puis tes favoris et ton historique, puis la recherche.</span></li>
+      </ul>
       <ul class="grid">
-        <li><i class="ic" style="--i: url(icones/hand-pointer.svg)"></i><b>Gestes</b><span>Deux doigts vers la droite pour revenir en arrière. Tire une page déjà en haut pour chercher.</span></li>
-        <li><i class="ic" style="--i: url(icones/shield-halved.svg)"></i><b>Bloqueur de publicités</b><span>Intégré, sans extension. Une case pour le couper le temps d'une visite.</span></li>
-        <li><i class="ic" style="--i: url(icones/moon.svg)"></i><b>Pages en veille</b><span>Une page oubliée depuis 30 minutes rend sa mémoire, et revient où tu l'avais laissée.</span></li>
         <li><i class="ic" style="--i: url(icones/video.svg)"></i><b>Picture in picture</b><span>Change de scène pendant une vidéo : elle continue dans un coin de l'écran.</span></li>
         <li><i class="ic" style="--i: url(icones/star.svg)"></i><b>Tes favoris</b><span>Importés de Chrome, Arc, Brave, Edge ou d'un fichier exporté de Safari ou Firefox.</span></li>
-        <li><i class="ic" style="--i: url(icones/magnifying-glass.svg)"></i><b>Une seule barre</b><span>Elle propose d'abord tes apps, puis tes favoris et ton historique, puis la recherche.</span></li>
         <li><i class="ic" style="--i: url(icones/house.svg)"></i><b>Navigateur par défaut</b><span>Un lien cliqué dans une autre app s'ouvre dans la scène qui a ce site, avec le bon compte.</span></li>
         <li><i class="ic" style="--i: url(icones/rotate.svg)"></i><b>À jour tout seul</b><span>Eko vérifie que chaque nouvelle version vient bien de son auteur avant de l'installer.</span></li>
       </ul>
     </section>
 
     <!-- Réglages -->
-    <section class="split reverse">
+    <section class="closer" id="reglages">
       <div class="intro">
         <p class="eyebrow">Réglages</p>
         <h2>À ton goût, espace par espace.</h2>
         <p>Six thèmes, huit couleurs d'accent, sept polices (ou celles de ton Mac), la taille du texte. La place du dock, ses masquages, la sensibilité des gestes, le moteur de recherche. Chaque changement s'applique tout de suite, sans bouton « Enregistrer ».</p>
       </div>
-      <figure class="window"><img src="images/reglages.webp" width="2000" height="1250" alt="Les réglages d'Eko, section Apparence : un aperçu, puis six thèmes (Bascule clair, Bascule sombre, Papier, Sauge, Graphite, Encre)." loading="lazy"></figure>
+      <figure class="window"><img src="images/reglages-bascule-clair.webp" width="2000" height="1250" alt="Les réglages d'Eko, section Apparence : un aperçu, puis six thèmes (Bascule clair, Bascule sombre, Papier, Sauge, Graphite, Encre)." loading="lazy"></figure>
     </section>
 
     <!-- Installer -->
@@ -121,8 +160,19 @@
         <li><span class="n">2</span><b>Glisse Eko sur le dossier Applications</b><span>Dans la fenêtre du DMG, puis éjecte le disque « Eko ».</span></li>
         <li><span class="n">3</span><b>Ouvre Eko, puis autorise-le</b><span>macOS refuse une première fois. Ouvre Réglages Système, Confidentialité et sécurité, descends jusqu'au message sur Eko et clique sur « Ouvrir quand même ».</span></li>
       </ol>
-      <div class="cta center">
-        <a class="pill big" href="https://github.com/CaY-1304/eko-versions/releases/latest/download/Eko.dmg" data-dl><i class="ic" style="--i: url(icones/download.svg)"></i>Télécharger Eko</a>
+      <div class="mac-cta">
+        <div class="haze" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="mac">
+          <div class="mac-screen">
+            <img class="on" src="images/accueil-fond-clair.webp" width="2000" height="1250" alt="Eko ouvert sur un Mac : l'accueil, avec l'heure et les réunions du jour." loading="lazy">
+            <img src="images/accueil-fond-sombre.webp" width="2000" height="1250" alt="" aria-hidden="true" loading="lazy">
+          </div>
+          <img class="mac-frame" src="images/mac.webp" width="2000" height="1500" alt="" loading="lazy">
+        </div>
+        <div class="cta">
+          <a class="pill big" href="https://github.com/CaY-1304/eko-versions/releases/latest/download/Eko.dmg" data-dl><i class="ic" style="--i: url(icones/download.svg)"></i>Télécharger Eko</a>
+        </div>
+        <p class="meta"><span data-version>Version 0.1.0</span> · Gratuit · Mac à puce Apple</p>
       </div>
     </section>
 
@@ -155,9 +205,6 @@
         if (dmg) document.querySelectorAll('[data-size]').forEach((el) => { el.textContent = Math.round(dmg.size / 1048576) + ' Mo'; });
       })
       .catch(() => {});
-    // Pas sur un Mac (téléphone, Windows) : on le dit sous le bouton.
-    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-    if (!/mac/i.test(platform)) document.querySelector('.not-mac').hidden = false;
   </script>
 </body>
 </html>
