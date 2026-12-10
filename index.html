@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eko, le navigateur rangé comme ta journée</title>
+  <meta name="description" content="Eko est un navigateur pour Mac qui range tes sites par scènes : une pour travailler, une pour créer, une pour souffler. Gratuit, sans compte, rien ne quitte ton Mac.">
+  <meta property="og:title" content="Eko, le navigateur rangé comme ta journée">
+  <meta property="og:description" content="Tes sites rangés par scènes, tes comptes séparés par espace, une journée qui bascule toute seule. Pour Mac, gratuit.">
+  <meta property="og:image" content="images/cartes-clair.webp">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="preload" href="polices/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page d'accueil d'Eko : un seul fichier, sans outil de suivi ni police chargée ailleurs.
+       La seule requête vers l'extérieur : la dernière version, demandée à GitHub (bas de page). -->
+  <header class="top">
+    <a class="brand" href="#"><img src="images/icone.png" alt="" width="36" height="36"><span>Eko</span></a>
+    <nav>
+      <a href="#scenes">Scènes</a>
+      <a href="#espaces">Espaces</a>
+      <a href="#tout">Fonctions</a>
+      <a href="#installer">Installer</a>
+      <a class="pill small" href="https://github.com/CaY-1304/eko-versions/releases/latest/download/Eko.dmg" data-dl><i class="ic" style="--i: url(icones/download.svg)"></i>Télécharger</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Ouverture -->
+    <section class="hero">
+      <p class="eyebrow">Navigateur pour Mac</p>
+      <h1>Un navigateur rangé<br>comme ta journée.</h1>
+      <p class="lead">Eko range tes sites par <b>scènes</b> : une pour travailler, une pour créer, une pour souffler. Chacune avec ses apps, sa disposition et ses comptes. À l'heure dite, elle arrive toute seule.</p>
+      <div class="cta">
+        <a class="pill big" href="https://github.com/CaY-1304/eko-versions/releases/latest/download/Eko.dmg" data-dl>
+          <i class="ic" style="--i: url(icones/apple.svg)"></i>Télécharger Eko
+        </a>
+        <a class="link" href="#installer">Comment l'installer <i class="ic" style="--i: url(icones/arrow-right.svg)"></i></a>
+      </div>
+      <p class="meta"><span data-version>Version 0.1.0</span> · <span data-size>159 Mo</span> · macOS 13 et plus, puces Apple · gratuit</p>
+      <p class="not-mac" hidden>Eko est fait pour les Mac à puce Apple (M1 et suivants). Tu peux le télécharger ici et l'ouvrir sur ton Mac.</p>
+      <figure class="stage">
+        <img src="images/cartes-clair.webp" width="2200" height="717" alt="Les scènes d'Eko en grandes cartes (Travail, Création, Visio, Détente), avec au-dessous le dock à deux étages : la scène en cours et ses apps.">
+      </figure>
+    </section>
+
+    <!-- Les scènes -->
+    <section class="band" id="scenes">
+      <div class="intro">
+        <p class="eyebrow">Scènes</p>
+        <h2>Une scène, c'est une situation de travail.</h2>
+        <p>Tes mails et ton agenda côte à côte pour la matinée. Tes outils de création l'après-midi. Tes vidéos le soir. Une scène retient ses apps, leur disposition (une page, ou deux côte à côte) et son espace. Tu passes de l'une à l'autre d'un geste, sans jamais perdre ta place.</p>
+      </div>
+      <ul class="points">
+        <li><i class="ic" style="--i: url(icones/clock.svg)"></i><div><b>Elles arrivent à l'heure</b><span>Donne une heure à une scène : à 9 h, Travail s'ouvre ; à 19 h, Détente. Le dock annonce la prochaine.</span></div></li>
+        <li><i class="ic" style="--i: url(icones/layer-group.svg)"></i><div><b>Cmd+K pour changer</b><span>Les scènes en grandes cartes, avec leurs vraies apps. Flèches, Entrée, ou un chiffre pour y aller directement.</span></div></li>
+        <li><i class="ic" style="--i: url(icones/bolt.svg)"></i><div><b>Un dock à deux étages</b><span>En bas, la scène et ses apps. Il se pose sur n'importe quel bord et peut se cacher tout seul.</span></div></li>
+      </ul>
+      <figure class="dock-shot"><img src="images/dock-clair.webp" width="1600" height="174" alt="Le dock d'Eko : la pastille de la scène Création, ses trois apps, puis l'accueil, la recherche, l'heure et la prochaine scène."></figure>
+    </section>
+
+    <!-- Les espaces -->
+    <section class="dark" id="espaces">
+      <div class="intro">
+        <p class="eyebrow">Espaces</p>
+        <h2>Pro le jour, Perso le soir. Chacun ses comptes.</h2>
+        <p>Chaque scène appartient à un espace. Ton compte Google pro vit dans Pro, ton compte perso dans Perso : ouverts en même temps, sans jamais te déconnecter. Et chaque espace a son habillage : passer d'une scène Pro à une scène Perso fait basculer Eko du clair au sombre.</p>
+      </div>
+      <figure class="stage"><img src="images/cartes-sombre.webp" width="2200" height="701" alt="Les mêmes cartes vues depuis la scène Détente, de l'espace Perso : le dock est passé en sombre." loading="lazy"></figure>
+    </section>
+
+    <!-- L'accueil -->
+    <section class="split">
+      <div class="intro">
+        <p class="eyebrow">Accueil</p>
+        <h2>Ta journée au premier coup d'œil.</h2>
+        <p>L'heure, tes réunions du jour et du lendemain (avec « Rejoindre » pour celles qui ont une visio), tes scènes et tes favoris, sur l'image de ton choix. Relie ton Google Agenda : cinq minutes avant une visio, le dock l'annonce, et Eko te ramène à ta scène quand l'appel est fini.</p>
+      </div>
+      <figure class="window"><img src="images/accueil-clair.webp" width="2000" height="1250" alt="L'accueil d'Eko : grande heure en pixels, puis les réunions d'aujourd'hui et de demain, la première en cours, en orange." loading="lazy"></figure>
+    </section>
+
+    <!-- Tout le reste -->
+    <section class="band" id="tout">
+      <div class="intro">
+        <p class="eyebrow">Et aussi</p>
+        <h2>Épuré, mais pas vide.</h2>
+      </div>
+      <ul class="grid">
+        <li><i class="ic" style="--i: url(icones/hand-pointer.svg)"></i><b>Gestes</b><span>Deux doigts vers la droite pour revenir en arrière. Tire une page déjà en haut pour chercher.</span></li>
+        <li><i class="ic" style="--i: url(icones/shield-halved.svg)"></i><b>Bloqueur de publicités</b><span>Intégré, sans extension. Une case pour le couper le temps d'une visite.</span></li>
+        <li><i class="ic" style="--i: url(icones/moon.svg)"></i><b>Pages en veille</b><span>Une page oubliée depuis 30 minutes rend sa mémoire, et revient où tu l'avais laissée.</span></li>
+        <li><i class="ic" style="--i: url(icones/video.svg)"></i><b>Picture in picture</b><span>Change de scène pendant une vidéo : elle continue dans un coin de l'écran.</span></li>
+        <li><i class="ic" style="--i: url(icones/star.svg)"></i><b>Tes favoris</b><span>Importés de Chrome, Arc, Brave, Edge ou d'un fichier exporté de Safari ou Firefox.</span></li>
+        <li><i class="ic" style="--i: url(icones/magnifying-glass.svg)"></i><b>Une seule barre</b><span>Elle propose d'abord tes apps, puis tes favoris et ton historique, puis la recherche.</span></li>
+        <li><i class="ic" style="--i: url(icones/house.svg)"></i><b>Navigateur par défaut</b><span>Un lien cliqué dans une autre app s'ouvre dans la scène qui a ce site, avec le bon compte.</span></li>
+        <li><i class="ic" style="--i: url(icones/rotate.svg)"></i><b>À jour tout seul</b><span>Eko vérifie que chaque nouvelle version vient bien de son auteur avant de l'installer.</span></li>
+      </ul>
+    </section>
+
+    <!-- Réglages -->
+    <section class="split reverse">
+      <div class="intro">
+        <p class="eyebrow">Réglages</p>
+        <h2>À ton goût, espace par espace.</h2>
+        <p>Six thèmes, huit couleurs d'accent, sept polices (ou celles de ton Mac), la taille du texte. La place du dock, ses masquages, la sensibilité des gestes, le moteur de recherche. Chaque changement s'applique tout de suite, sans bouton « Enregistrer ».</p>
+      </div>
+      <figure class="window"><img src="images/reglages.webp" width="2000" height="1250" alt="Les réglages d'Eko, section Apparence : un aperçu, puis six thèmes (Bascule clair, Bascule sombre, Papier, Sauge, Graphite, Encre)." loading="lazy"></figure>
+    </section>
+
+    <!-- Installer -->
+    <section class="install" id="installer">
+      <div class="intro">
+        <p class="eyebrow">Installer</p>
+        <h2>Trois minutes, une seule fois.</h2>
+        <p>Eko n'est pas signé par Apple (la signature coûte 99 $ par an). À la première ouverture, macOS le bloque donc par prudence : il faut lui dire que tu lui fais confiance. Ensuite, plus rien à faire, même pour les mises à jour.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><b>Télécharge Eko et ouvre le DMG</b><span>Le fichier <code>Eko.dmg</code> arrive dans tes Téléchargements.</span></li>
+        <li><span class="n">2</span><b>Glisse Eko sur le dossier Applications</b><span>Dans la fenêtre du DMG, puis éjecte le disque « Eko ».</span></li>
+        <li><span class="n">3</span><b>Ouvre Eko, puis autorise-le</b><span>macOS refuse une première fois. Ouvre Réglages Système, Confidentialité et sécurité, descends jusqu'au message sur Eko et clique sur « Ouvrir quand même ».</span></li>
+      </ol>
+      <div class="cta center">
+        <a class="pill big" href="https://github.com/CaY-1304/eko-versions/releases/latest/download/Eko.dmg" data-dl><i class="ic" style="--i: url(icones/download.svg)"></i>Télécharger Eko</a>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section class="faq">
+      <h2>Questions</h2>
+      <details><summary>C'est gratuit ?</summary><p>Oui. Pas d'abonnement, pas de compte à créer, pas de publicité.</p></details>
+      <details><summary>Que devient ce que je fais dans Eko ?</summary><p>Tout reste sur ton Mac : tes scènes, ton historique, tes connexions. Eko n'a pas de serveur et ne collecte rien. Il ne se connecte lui-même qu'à GitHub (pour voir s'il existe une nouvelle version), aux listes de son bloqueur de publicités, et à ton Google Agenda si tu le relies.</p></details>
+      <details><summary>Sur quoi Eko est-il construit ?</summary><p>Sur Chromium, le moteur de Chrome, grâce à Electron : les sites s'affichent et fonctionnent comme dans Chrome.</p></details>
+      <details><summary>Et sur un Mac Intel ?</summary><p>Pas pour l'instant : Eko fonctionne sur les Mac à puce Apple (M1 et suivants), avec macOS 13 (Ventura) ou plus récent.</p></details>
+      <details><summary>Pourquoi macOS dit-il qu'Eko n'est pas vérifié ?</summary><p>Parce qu'Eko n'est pas signé avec un certificat Apple. Il est signé avec son propre certificat : c'est lui qui garantit que chaque mise à jour vient du même auteur, et qu'aucune version modifiée ne peut s'installer à sa place.</p></details>
+      <details><summary>Comment désinstaller Eko ?</summary><p>Mets Eko à la corbeille depuis Applications. Ses données sont dans le dossier <code>~/Library/Application Support/Eko</code> : supprime-le aussi pour tout effacer.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#"><img src="images/icone.png" alt="" width="28" height="28"><span>Eko</span></a>
+    <p><span data-version>Version 0.1.0</span> · <a href="https://github.com/CaY-1304/eko-versions/releases">Toutes les versions</a></p>
+    <p class="credits">Polices Bricolage Grotesque et Pixelify Sans (licence OFL) · Icônes Font Awesome (CC BY 4.0)</p>
+  </footer>
+
+  <script>
+    // La dernière version publiée (numéro et taille du DMG), demandée à GitHub. Sans réponse, le texte de la page reste.
+    fetch('https://api.github.com/repos/CaY-1304/eko-versions/releases/latest')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel || !rel.tag_name) return;
+        const dmg = (rel.assets || []).find((a) => a.name === 'Eko.dmg');
+        document.querySelectorAll('[data-version]').forEach((el) => { el.textContent = 'Version ' + rel.tag_name.replace(/^v/, ''); });
+        if (dmg) document.querySelectorAll('[data-size]').forEach((el) => { el.textContent = Math.round(dmg.size / 1048576) + ' Mo'; });
+      })
+      .catch(() => {});
+    // Pas sur un Mac (téléphone, Windows) : on le dit sous le bouton.
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (!/mac/i.test(platform)) document.querySelector('.not-mac').hidden = false;
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+/* Page d'accueil d'Eko : l'habillage « Bascule » de l'app (clair, et une section sombre pour l'espace Perso). */
+@font-face { font-family: 'Bricolage'; src: url(polices/bricolage-grotesque.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Pixelify'; src: url(polices/pixelify-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --ground: #FFFFFF; --ink: #001848; --muted: #4A5A84; --accent: #2746FC; --on-accent: #FFFFFF;
+  --surface: #E9ECFF; --soft: #D6DBFF; --orange: #FE6948;
+  --night: #060A1C; --night-2: #0C1330; --night-3: #1A2350; --night-ink: #E9ECFF; --night-accent: #8194FF;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --wide: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 18px/1.55 'Bricolage', ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+b { font-weight: 650; }
+code { font-family: 'Pixelify', ui-monospace, monospace; font-size: .92em; }
+
+/* Icônes Font Awesome posées en masque : elles prennent la couleur du texte. */
+.ic { display: inline-block; width: 1em; height: 1em; flex: 0 0 auto; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+
+/* Bandeau du haut */
+.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px max(24px, calc((100vw - var(--wide)) / 2)); background: rgba(255, 255, 255, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 750; font-size: 22px; letter-spacing: -.02em; }
+.brand img { border-radius: 9px; }
+.top nav { display: flex; align-items: center; gap: 26px; font-size: 16px; }
+.top nav a:not(.pill) { text-decoration: none; color: var(--muted); transition: color .32s var(--ease); }
+.top nav a:not(.pill):hover { color: var(--ink); }
+
+/* Boutons en pilule */
+.pill { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 650; transition: transform .32s var(--ease), box-shadow .32s var(--ease); }
+.pill:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -12px rgba(39, 70, 252, .7); }
+.pill.small { padding: 9px 18px; font-size: 15px; }
+.pill.big { padding: 18px 30px; font-size: 19px; }
+.pill.big .ic { font-size: 20px; }
+.link { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-weight: 550; transition: color .32s var(--ease), gap .32s var(--ease); }
+.link:hover { color: var(--ink); gap: 12px; }
+
+/* Petits titres en pixels */
+.eyebrow { margin: 0 0 14px; font-family: 'Pixelify', monospace; font-size: 17px; letter-spacing: .02em; color: var(--accent); }
+
+section { padding: 112px max(24px, calc((100vw - var(--wide)) / 2)); }
+h1, h2 { margin: 0; font-weight: 750; letter-spacing: -.035em; line-height: 1.02; }
+h1 { font-size: clamp(46px, 7.2vw, 96px); }
+h2 { font-size: clamp(34px, 4.4vw, 56px); max-width: 15em; }
+.intro p:not(.eyebrow) { max-width: 40em; color: var(--muted); margin: 22px 0 0; font-size: 19px; }
+
+/* Ouverture : texte centré, puis les cartes posées sur une surface au motif de pixels */
+.hero { padding-top: 76px; padding-bottom: 40px; text-align: center; }
+.hero .lead { max-width: 38em; margin: 26px auto 0; font-size: 21px; color: var(--muted); }
+.hero .lead b { color: var(--ink); }
+.cta { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; margin-top: 38px; }
+.meta { margin: 18px 0 0; font-size: 15px; color: var(--muted); }
+.meta [data-version] { font-family: 'Pixelify', monospace; color: var(--ink); }
+.not-mac { margin: 8px auto 0; max-width: 34em; font-size: 15px; color: var(--orange); }
+.stage { position: relative; margin: 64px 0 0; padding: 72px 4% 40px; border-radius: 32px; background: var(--surface); overflow: hidden; }
+/* Le motif de pixels de 8 px, qui s'efface vers le bas (comme sur l'accueil d'Eko) */
+.stage::before { content: ''; position: absolute; inset: 0; background: conic-gradient(var(--soft) 25%, transparent 0 50%, var(--soft) 0 75%, transparent 0) 0 0 / 16px 16px; -webkit-mask: linear-gradient(to bottom, #000 0, transparent 46%); mask: linear-gradient(to bottom, #000 0, transparent 46%); opacity: .7; }
+.stage img { position: relative; width: 100%; }
+
+/* Bandes claires */
+.band { background: var(--ground); }
+.points { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.points li { display: flex; gap: 16px; padding: 26px; border-radius: 24px; background: var(--surface); }
+.points .ic { width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: var(--ground); color: var(--accent); -webkit-mask: none; mask: none; position: relative; }
+.points .ic::after, .grid .ic::after { content: ''; position: absolute; inset: 12px; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.points .ic, .grid .ic { background: var(--ground); }
+.points b, .grid b { display: block; font-size: 19px; margin-bottom: 6px; }
+.points span, .grid span { display: block; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.dock-shot { margin: 56px auto 0; max-width: 820px; }
+
+/* Section sombre : l'espace Perso */
+.dark { background: var(--night); color: var(--night-ink); }
+.dark .eyebrow { color: var(--night-accent); }
+.dark .intro p:not(.eyebrow) { color: #A9B3D9; }
+.dark .stage { background: var(--night-2); }
+.dark .stage::before { background: conic-gradient(var(--night-3) 25%, transparent 0 50%, var(--night-3) 0 75%, transparent 0) 0 0 / 16px 16px; }
+
+/* Texte à côté d'une fenêtre d'Eko */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; background: var(--surface); }
+.split.reverse { background: var(--ground); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.split.reverse .intro { order: 2; }
+.split h2 { font-size: clamp(32px, 3.6vw, 46px); }
+/* Une fenêtre de Mac dessinée autour de la photo, avec ses trois boutons */
+.window { position: relative; margin: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 24, 72, .08), 0 40px 80px -40px rgba(0, 24, 72, .45); }
+.window::before { content: ''; position: absolute; top: 14px; left: 16px; width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; box-shadow: 20px 0 #FEBC2E, 40px 0 #28C840; }
+
+/* Grille des fonctions */
+.grid { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.grid li { padding: 26px; border-radius: 24px; background: var(--surface); transition: transform .32s var(--ease), background .32s var(--ease); }
+.grid li:hover { transform: translateY(-4px); background: var(--soft); }
+.grid .ic { position: relative; width: 44px; height: 44px; border-radius: 50%; color: var(--accent); -webkit-mask: none; mask: none; margin-bottom: 18px; }
+
+/* Installer */
+.install { background: var(--surface); }
+.steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: none; }
+.steps li { padding: 30px; border-radius: 24px; background: var(--ground); }
+.steps .n { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 400 22px/1 'Pixelify', monospace; }
+.steps b { display: block; font-size: 19px; margin-bottom: 8px; }
+.steps span:not(.n) { display: block; color: var(--muted); font-size: 16px; }
+.cta.center { margin-top: 48px; }
+
+/* Questions */
+.faq { max-width: 860px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.faq h2 { margin-bottom: 30px; }
+details { border-top: 1px solid var(--soft); }
+details:last-of-type { border-bottom: 1px solid var(--soft); }
+summary { cursor: pointer; list-style: none; padding: 22px 0; font-size: 20px; font-weight: 650; display: flex; justify-content: space-between; gap: 20px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; font-family: 'Pixelify', monospace; color: var(--accent); font-size: 24px; line-height: 1; transition: transform .32s var(--ease); }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 0 0 24px; color: var(--muted); max-width: 44em; }
+
+footer { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding: 40px max(24px, calc((100vw - var(--wide)) / 2)) 56px; border-top: 1px solid var(--surface); color: var(--muted); font-size: 15px; }
+footer p { margin: 0; }
+footer [data-version] { font-family: 'Pixelify', monospace; color: var(--ink); }
+footer .credits { margin-left: auto; font-size: 13px; }
+
+/* Écrans étroits */
+@media (max-width: 980px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .points, .steps { grid-template-columns: 1fr; }
+  .split, .split.reverse { grid-template-columns: 1fr; }
+  .split.reverse .intro { order: 0; }
+}
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  section { padding-top: 76px; padding-bottom: 76px; }
+  .top nav a:not(.pill) { display: none; }
+  .grid { grid-template-columns: 1fr; }
+  .stage { padding: 36px 3% 20px; border-radius: 24px; }
+  footer .credits { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
