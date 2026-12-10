@@ -355,3 +355,49 @@
   .toc { bottom: 14px; }
   .toc .pill { display: none; }
 }
+
+/* 13. Installer : les deux fenêtres de macOS du premier lancement, redessinées (vrais textes, dessin simplifié).
+   Elles sont posées sur un « bureau » bleu en gros pixels, comme le fond de la fenêtre du DMG. */
+.gk { margin: 28px 0 0; }
+.gk-desk { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 36px; border-radius: 24px;
+  background: linear-gradient(115deg, #5A6EF4, #4A5EF0 60%, #3D51E8); position: relative; overflow: hidden; }
+.gk-desk::before { content: ''; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+  background-image: conic-gradient(rgba(255,255,255,.07) 25%, transparent 0 50%, rgba(255,255,255,.07) 0 75%, transparent 0);
+  background-size: 16px 16px; -webkit-mask: linear-gradient(90deg, #000, transparent 70%); mask: linear-gradient(90deg, #000, transparent 70%); }
+.gk-col { position: relative; display: grid; grid-template-rows: 1fr auto; gap: 16px; }
+.gk-cap { margin: 0; color: #FFFFFF; font-size: 16px; line-height: 1.4; }
+.gk-cap b { display: block; font: 400 13px/1.2 'Pixelify', monospace; color: var(--soft); margin-bottom: 4px; }
+.gk figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; text-align: center; }
+
+/* Ce qui imite macOS est écrit dans la police du système, pour qu'on reconnaisse la fenêtre */
+.gk-dialog, .gk-settings { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; color: #1D1D1F;
+  background: rgba(255,255,255,.96); box-shadow: 0 24px 48px -16px rgba(0,12,48,.45), 0 0 0 .5px rgba(0,0,0,.12); }
+.gk-dialog { justify-self: center; width: min(100%, 300px); padding: 22px 18px 16px; border-radius: 26px; text-align: center; }
+.gk-icon { width: 56px; height: 56px; display: block; margin: 0 auto 10px; }
+.gk-head { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+.gk-text { margin: 0 0 16px; font-size: 11.5px; line-height: 1.38; color: #3C3C43; }
+.gk-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gk-btn { display: grid; place-items: center; min-height: 30px; padding: 4px 12px; border-radius: 99px; background: rgba(0,0,0,.07);
+  font-size: 12px; font-weight: 500; line-height: 1.15; white-space: nowrap; }
+.gk-btn.is-on { background: #0A84FF; color: #FFFFFF; box-shadow: 0 0 0 3px var(--orange); }
+.gk-settings { align-self: center; border-radius: 16px; overflow: hidden; }
+.gk-bar { display: flex; align-items: center; gap: 6px; padding: 12px 14px; border-bottom: .5px solid rgba(0,0,0,.1); }
+.gk-bar i { width: 10px; height: 10px; border-radius: 50%; background: #D9D9DE; }
+.gk-bar b { margin-left: 8px; font-size: 13px; }
+.gk-section { margin: 14px 14px 6px; font-size: 12px; font-weight: 600; color: #6E6E73; }
+.gk-row { display: flex; align-items: center; gap: 12px; margin: 0 10px 14px; padding: 12px; border-radius: 10px; background: rgba(0,0,0,.04); }
+.gk-row p { flex: 1; margin: 0; font-size: 12px; line-height: 1.35; }
+
+/* Les boutons à cliquer appellent doucement l'œil (seulement si les mouvements sont permis) */
+.anim .gk-btn.is-on { animation: gk-call 2.4s var(--ease) infinite; }
+@keyframes gk-call { 0%, 100% { box-shadow: 0 0 0 3px var(--orange); } 50% { box-shadow: 0 0 0 7px rgba(254,105,72,.25); } }
+
+.gk-notes { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gk-notes li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.gk-notes .ic { width: 18px; height: 18px; margin-top: 3px; background: var(--accent); }
+
+@media (max-width: 980px) {
+  .gk-desk { grid-template-columns: 1fr; padding: 24px; gap: 28px; }
+  .gk-notes { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 400px) { .gk-desk { padding: 18px; } .gk-row { flex-direction: column; align-items: stretch; } }

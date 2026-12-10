@@ -153,13 +153,42 @@
       <div class="intro">
         <p class="eyebrow">Installer</p>
         <h2>Trois minutes, une seule fois.</h2>
-        <p>Eko n'est pas signé par Apple (la signature coûte 99 $ par an). À la première ouverture, macOS le bloque donc par prudence : il faut lui dire que tu lui fais confiance. Ensuite, plus rien à faire, même pour les mises à jour.</p>
+        <p>Eko n'est pas validé par Apple (cette validation coûte 99 € par an, pour une app gratuite). À la première ouverture, macOS le bloque donc par prudence : il faut lui dire que tu lui fais confiance. Ensuite, plus rien à faire, même pour les mises à jour.</p>
       </div>
       <ol class="steps">
         <li><span class="n">1</span><b>Télécharge Eko et ouvre le DMG</b><span>Le fichier <code>Eko.dmg</code> arrive dans tes Téléchargements.</span></li>
-        <li><span class="n">2</span><b>Glisse Eko sur le dossier Applications</b><span>Dans la fenêtre du DMG, puis éjecte le disque « Eko ».</span></li>
-        <li><span class="n">3</span><b>Ouvre Eko, puis autorise-le</b><span>macOS refuse une première fois. Ouvre Réglages Système, Confidentialité et sécurité, descends jusqu'au message sur Eko et clique sur « Ouvrir quand même ».</span></li>
+        <li><span class="n">2</span><b>Glisse Eko sur le dossier Applications</b><span>Dans la fenêtre du DMG, qui te rappelle aussi la suite. Puis éjecte le disque «&nbsp;Eko&nbsp;».</span></li>
+        <li><span class="n">3</span><b>Ouvre Eko, puis autorise-le</b><span>macOS refuse une première fois : clique sur «&nbsp;Terminé&nbsp;». Dans Réglages Système, Confidentialité et sécurité, descends jusqu'à «&nbsp;Sécurité&nbsp;», clique sur «&nbsp;Ouvrir quand même&nbsp;» et confirme avec ton mot de passe.</span></li>
       </ol>
+      <!-- Les deux fenêtres de macOS du premier lancement, redessinées en HTML avec leurs vrais textes (relevés dans
+           macOS) : on reconnaît ce qu'on voit, sans photo d'écran. -->
+      <figure class="gk">
+        <div class="gk-desk">
+          <div class="gk-col">
+            <div class="gk-dialog" aria-hidden="true">
+              <img class="gk-icon" src="images/icone.png" alt="" width="64" height="64" loading="lazy">
+              <p class="gk-head">Élément «&nbsp;Eko&nbsp;» non ouvert</p>
+              <p class="gk-text">Apple n'a pas pu confirmer que «&nbsp;Eko&nbsp;» ne contenait pas de logiciel malveillant susceptible d'endommager votre Mac ou de porter atteinte à votre vie privée.</p>
+              <div class="gk-buttons"><span class="gk-btn">Placer dans la corbeille</span><span class="gk-btn is-on">Terminé</span></div>
+            </div>
+            <p class="gk-cap"><b>D'abord</b> macOS refuse : clique sur «&nbsp;Terminé&nbsp;».</p>
+          </div>
+          <div class="gk-col">
+            <div class="gk-settings" aria-hidden="true">
+              <div class="gk-bar"><i></i><i></i><i></i><b>Confidentialité et sécurité</b></div>
+              <p class="gk-section">Sécurité</p>
+              <div class="gk-row"><p>«&nbsp;Eko&nbsp;» a été bloqué pour protéger votre Mac.</p><span class="gk-btn is-on">Ouvrir quand même</span></div>
+            </div>
+            <p class="gk-cap"><b>Puis</b> Réglages Système : «&nbsp;Ouvrir quand même&nbsp;», et ton mot de passe.</p>
+          </div>
+        </div>
+        <figcaption>Les fenêtres de macOS, redessinées avec leurs vrais textes.</figcaption>
+      </figure>
+      <ul class="gk-notes">
+        <li><i class="ic" style="--i: url(icones/hand-pointer.svg)"></i><span>Depuis macOS 15, le clic droit puis «&nbsp;Ouvrir&nbsp;» ne suffit plus : passe par les Réglages.</span></li>
+        <li><i class="ic" style="--i: url(icones/clock.svg)"></i><span>Le bouton reste environ une heure. Passé ce délai, rouvre Eko pour le faire revenir.</span></li>
+        <li><i class="ic" style="--i: url(icones/rotate.svg)"></i><span>Ensuite, les mises à jour arrivent par Eko lui-même, sans rien redemander.</span></li>
+      </ul>
       <div class="mac-cta">
         <div class="haze" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="mac">
@@ -183,7 +212,7 @@
       <details><summary>Que devient ce que je fais dans Eko ?</summary><p>Tout reste sur ton Mac : tes scènes, ton historique, tes connexions. Eko n'a pas de serveur et ne collecte rien. Il ne se connecte lui-même qu'à GitHub (pour voir s'il existe une nouvelle version), aux listes de son bloqueur de publicités, et à ton Google Agenda si tu le relies.</p></details>
       <details><summary>Sur quoi Eko est-il construit ?</summary><p>Sur Chromium, le moteur de Chrome, grâce à Electron : les sites s'affichent et fonctionnent comme dans Chrome.</p></details>
       <details><summary>Et sur un Mac Intel ?</summary><p>Pas pour l'instant : Eko fonctionne sur les Mac à puce Apple (M1 et suivants), avec macOS 13 (Ventura) ou plus récent.</p></details>
-      <details><summary>Pourquoi macOS dit-il qu'Eko n'est pas vérifié ?</summary><p>Parce qu'Eko n'est pas signé avec un certificat Apple. Il est signé avec son propre certificat : c'est lui qui garantit que chaque mise à jour vient du même auteur, et qu'aucune version modifiée ne peut s'installer à sa place.</p></details>
+      <details><summary>Pourquoi macOS dit-il qu'Eko n'est pas vérifié ?</summary><p>Parce qu'Eko n'est pas validé par Apple : il faudrait un compte développeur Apple, à 99 € par an, pour une app gratuite. Eko est signé avec son propre certificat : c'est lui qui garantit que chaque mise à jour vient du même auteur, et qu'aucune version modifiée ne peut s'installer à sa place. macOS ne connaît pas ce certificat, d'où l'autorisation à donner une seule fois.</p></details>
       <details><summary>Comment désinstaller Eko ?</summary><p>Mets Eko à la corbeille depuis Applications. Ses données sont dans le dossier <code>~/Library/Application Support/Eko</code> : supprime-le aussi pour tout effacer.</p></details>
     </section>
   </main>
