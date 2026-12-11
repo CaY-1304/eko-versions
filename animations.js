@@ -147,7 +147,7 @@
       restart() { introAt = performance.now(); for (let i = 0; i < born.length; i++) born[i] = clamp(born[i] * .8 + Math.random() * .2, 0, 1); running = false; kick(); },
     };
   }
-  $$('.stage, .mac-cta').forEach((st) => { st.field = pixelField(st); });
+  $$('.stage, .dmg-cta').forEach((st) => { st.field = pixelField(st); });
 
   // --- Inclinaison vers la souris (scènes et fenêtres) ---
   function tilt(area, target, max) {
@@ -360,20 +360,8 @@
     }, { threshold: .55 }).observe(settingsWin);
   }
 
-  // --- Le Mac de la fin : l'écran s'allume, puis Eko passe de Pro à Perso et revient ---
-  $$('.mac').forEach((mac) => {
-    const screens = $$('.mac-screen:not(.eko) img', mac);
-    let k = 0, macTimer = 0;
-    mac.on = () => {
-      mac.classList.add('lit');
-      if (screens.length < 2) return;
-      clearInterval(macTimer);
-      macTimer = setInterval(() => {
-        k = (k + 1) % screens.length;
-        screens.forEach((im, j) => im.classList.toggle('on', j === k));
-      }, 3200);
-    };
-  });
+  // --- Le Mac des scènes : l'écran s'allume quand il arrive ---
+  $$('.mac').forEach((mac) => { mac.on = () => mac.classList.add('lit'); });
 
   // --- Scènes : le point au milieu de l'écran décide de ce que montre l'écran du Mac ---
   // 0 : l'heure (à 19:00, Eko bascule dans Détente) · 1 : Cmd+K et les cartes · 2 : le dock qui se cache et ressort
@@ -384,10 +372,11 @@
     const steps = $$('.seq-steps li');
     const q = (sel) => screen.querySelector(sel);
     const pill = q('.eko-name b'), pillSub = q('.eko-name small'), clock = q('.eko-clock b'), next = q('.eko-clock small');
-    const tiles = $$('.eko-tiles i', screen), pageApp = q('.eko-page .app'), cur = q('.eko-cursor');
+    const tiles = $$('.eko-tiles i', screen), cur = q('.eko-cursor');
+    const LOGOS = 'images/logos/';
     const SCENES = {
-      day: { name: 'Création', sub: 'Scène · Pro', time: '18:59', apps: [['D', '#7A3FF2'], ['N', '#001848'], ['I', '#FE6948']] },
-      night: { name: 'Détente', sub: 'Scène · Perso', time: '19:00', apps: [['V', '#C2362B'], ['L', '#3A3F47'], ['M', '#8194FF']] },
+      day: { name: 'Création', sub: 'Scène · Pro', time: '18:59', apps: ['figma', 'notion', 'dribbble'] },
+      night: { name: 'Détente', sub: 'Scène · Perso', time: '19:00', apps: ['youtube', 'wikipedia', 'spotify'] },
     };
     const scene = (which) => {
       const sc = SCENES[which];
@@ -395,9 +384,8 @@
       pill.textContent = sc.name;
       pillSub.textContent = sc.sub;
       clock.textContent = sc.time;
-      tiles.forEach((t, i) => { t.textContent = sc.apps[i][0]; t.style.setProperty('--c', sc.apps[i][1]); });
-      pageApp.textContent = sc.apps[0][0];
-      pageApp.style.setProperty('--c', sc.apps[0][1]);
+      // Les logos des apps de la scène, sur les tuiles du dock (le premier est l'app à l'écran)
+      tiles.forEach((t, i) => { t.querySelector('img').src = LOGOS + sc.apps[i] + '.svg'; });
     };
     let step = -1, timers = [], inView = false;
     const later = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -493,7 +481,7 @@
   document.body.append(toc);
   const tocIn = toc.querySelector('.toc-in'), tocKnob = toc.querySelector('.toc-knob');
   const tocLinks = $$('a:not(.pill)', toc).map((a) => [a, document.querySelector(a.getAttribute('href'))]).filter(([, s]) => s);
-  const heroEl = document.querySelector('.hero'), endCta = document.querySelector('.mac-cta'), foot = document.querySelector('footer');
+  const heroEl = document.querySelector('.hero'), endCta = document.querySelector('.dmg-cta'), foot = document.querySelector('footer');
   let tocHere = null;
   function syncToc(vh) {
     const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top < vh && r.bottom > 0; };
@@ -527,9 +515,11 @@
   $$('.faq details').forEach((d, i) => d.style.setProperty('--d', i * 60 + 'ms'));
   $$('.intro > p:not(.eyebrow)').forEach((p) => p.style.setProperty('--d', '280ms'));
   $$('.intro .switch, .intro .try').forEach((s) => s.style.setProperty('--d', '420ms'));
-  $$('.mac-cta .cta').forEach((el) => el.style.setProperty('--d', '350ms'));
-  $$('.mac-cta .meta').forEach((el) => el.style.setProperty('--d', '450ms'));
-  const watched = $$('main .eyebrow, main h2, .intro > p:not(.eyebrow), .points li, .grid li, .steps li, .stats li, .dock-shot, .window, .dark .stage, .faq details, .switch, .try, .swatches, .sw-name, .mac-cta, .mac, .mac-cta .cta, .mac-cta .meta')
+  $$('.dmg-cta .sub').forEach((el) => el.style.setProperty('--d', '250ms'));
+  $$('.dmg-cta .finder').forEach((el) => el.style.setProperty('--d', '350ms'));
+  $$('.dmg-cta .cta').forEach((el) => el.style.setProperty('--d', '450ms'));
+  $$('.dmg-cta .meta').forEach((el) => el.style.setProperty('--d', '550ms'));
+  const watched = $$('main .eyebrow, main h2, .intro > p:not(.eyebrow), .points li, .grid li, .steps li, .stats li, .dock-shot, .window, .dark .stage, .faq details, .switch, .try, .swatches, .sw-name, .dmg-cta, .mac, .dmg-cta .sub, .dmg-cta .finder, .dmg-cta .cta, .dmg-cta .meta')
     .filter((el) => !el.closest('.hero'));
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;

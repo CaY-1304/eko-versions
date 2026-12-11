@@ -22,6 +22,7 @@
     }
   </script>
   <script src="animations.js" defer></script>
+  <script src="fin.js" defer></script>
 </head>
 <body>
   <!-- Page d'accueil d'Eko : un seul fichier, sans outil de suivi ni police chargée ailleurs.
@@ -71,15 +72,43 @@
             <!-- L'écran d'Eko, dessiné : deux pages, le dock, les cartes de Cmd+K. Il change avec le point en cours. -->
             <div class="mac-screen eko" aria-hidden="true">
               <div class="eko-pages">
-                <div class="eko-page"><i class="app" style="--c: #7A3FF2">D</i><i class="sk w7"></i><i class="sk w5"></i><i class="blk"></i><i class="blk b2"></i><i class="vid"></i><i class="vline"></i></div>
-                <div class="eko-page"><i class="app" style="--c: #001848">N</i><i class="sk w6"></i><i class="sk w8"></i><i class="sk w4"></i><i class="blk b3"></i></div>
+                <div class="eko-page">
+                  <!-- Le jour : Figma, une affiche sélectionnée sur la toile -->
+                  <div class="fg">
+                    <div class="fg-top"><img src="images/logos/figma.svg" alt=""><i class="sk w4"></i><b>Partager</b></div>
+                    <div class="fg-body">
+                      <div class="fg-panel"><i class="sk w8"></i><i class="sk w6"></i><i class="sk w7"></i><i class="sk w5"></i><i class="sk w6"></i></div>
+                      <div class="fg-canvas"><div class="fg-frame"><small>Affiche</small><img src="images/affiche.webp" alt=""><b>Soirée</b><i></i></div></div>
+                      <div class="fg-panel"><i class="sk w5"></i><i class="fg-sw"></i><i class="sk w7"></i><i class="sk w4"></i></div>
+                    </div>
+                  </div>
+                  <!-- Le soir : YouTube, en sombre (Eko dit aux sites qu'on est en mode sombre) -->
+                  <div class="yt">
+                    <div class="yt-bar"><img src="images/logos/youtube.svg" alt=""><i class="yt-search"></i><i class="yt-av"></i></div>
+                    <div class="yt-main">
+                      <div class="yt-player"><img src="images/video-zoo.webp" width="1280" height="720" alt=""><i class="yt-progress"><b></b></i></div>
+                      <p class="yt-title">Me at the zoo</p>
+                      <div class="yt-ch"><i class="yt-av"></i><span><i class="sk w6"></i><i class="sk w4"></i></span><b class="yt-sub">S'abonner</b></div>
+                    </div>
+                    <div class="yt-side"><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+                <!-- Le jour : Notion, une page de notes -->
+                <div class="eko-page nt">
+                  <div class="nt-cover"></div>
+                  <img class="nt-icon" src="images/logos/notion.svg" alt="">
+                  <p class="nt-title">Brief identité</p>
+                  <i class="sk w8"></i><i class="sk w6"></i>
+                  <ul><li class="done">Moodboard</li><li class="done">Typographies</li><li>Déclinaisons</li><li>Envoi à l'imprimeur</li></ul>
+                  <i class="sk w7"></i><i class="sk w5"></i>
+                </div>
               </div>
               <div class="eko-veil"></div>
               <img class="eko-cards" src="images/cartes-seules.webp" width="2200" height="540" alt="" loading="lazy">
               <span class="eko-keys"><i>⌘</i><i>K</i></span>
               <div class="eko-dock">
                 <span class="eko-pill"><i class="dot"></i><span class="eko-name"><b>Création</b><small>Scène · Pro</small></span></span>
-                <span class="eko-tiles"><i style="--c: #7A3FF2">D</i><i style="--c: #001848">N</i><i style="--c: #FE6948">I</i></span>
+                <span class="eko-tiles"><i><img src="images/logos/figma.svg" alt=""></i><i><img src="images/logos/notion.svg" alt=""></i><i><img src="images/logos/dribbble.svg" alt=""></i></span>
                 <i class="eko-sep"></i>
                 <i class="ic eko-tool" style="--i: url(icones/house.svg)"></i><i class="ic eko-tool" style="--i: url(icones/magnifying-glass.svg)"></i><i class="ic eko-tool back" style="--i: url(icones/arrow-right.svg)"></i><i class="ic eko-tool" style="--i: url(icones/rotate.svg)"></i>
                 <i class="eko-sep"></i>
@@ -189,19 +218,30 @@
         <li><i class="ic" style="--i: url(icones/clock.svg)"></i><span>Le bouton reste environ une heure. Passé ce délai, rouvre Eko pour le faire revenir.</span></li>
         <li><i class="ic" style="--i: url(icones/rotate.svg)"></i><span>Ensuite, les mises à jour arrivent par Eko lui-même, sans rien redemander.</span></li>
       </ul>
-      <div class="mac-cta">
+      <!-- La fin : la fenêtre que la personne verra en ouvrant le DMG, déjà sur la page. Glisser Eko dans Applications
+           lance le téléchargement (fin.js) : on a fait le geste une fois avant d'avoir à le faire. -->
+      <div class="dmg-cta">
         <div class="haze" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="mac">
-          <div class="mac-screen">
-            <img class="on" src="images/accueil-fond-clair.webp" width="2000" height="1250" alt="Eko ouvert sur un Mac : l'accueil, avec l'heure et les réunions du jour." loading="lazy">
-            <img src="images/accueil-fond-sombre.webp" width="2000" height="1250" alt="" aria-hidden="true" loading="lazy">
+        <h2>Il ne reste qu'un geste.</h2>
+        <p class="sub">Glisse Eko dans Applications. Le téléchargement part, et tu retrouveras la même fenêtre en ouvrant le DMG.</p>
+        <div class="finder">
+          <div class="finder-bar"><i></i><i></i><i></i><span><img src="images/icone.png" alt="" width="16" height="16">Eko</span></div>
+          <div class="finder-body">
+            <div class="dmg-stage"><canvas width="153" height="67" data-dmg></canvas><p>Glisse Eko dans Applications</p></div>
+            <button class="dmg-icon is-eko" type="button" data-drag aria-label="Télécharger Eko"><img src="images/icone.png" alt="" draggable="false"><span>Eko</span></button>
+            <div class="dmg-icon is-apps" data-drop aria-hidden="true">
+              <!-- Le dossier Applications de macOS, redessiné -->
+              <svg viewBox="0 0 128 128"><defs><linearGradient id="dos" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DB3F4"/><stop offset="1" stop-color="#3D97E6"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CCBFA"/><stop offset="1" stop-color="#5AAEF2"/></linearGradient></defs><path d="M10 30a8 8 0 0 1 8-8h30l8 8h54a8 8 0 0 1 8 8v66a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="url(#dos)"/><rect x="10" y="40" width="108" height="72" rx="8" fill="url(#face)"/><g fill="none" stroke="#3A8BD8" stroke-width="5.5" stroke-linecap="round"><path d="M56 58 77 95"/><path d="M72 58 51 95"/><path d="M45 85h38"/></g></svg>
+              <span>Applications</span>
+            </div>
+            <div class="copy-sheet" data-sheet role="status"><b>Copie de «&nbsp;Eko&nbsp;» vers «&nbsp;Applications&nbsp;»</b><i><u></u></i></div>
+            <svg class="fake-cursor" data-cursor viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17.2l4.3-4.1 2.9 6.6 2.8-1.2-2.9-6.5h6z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
           </div>
-          <img class="mac-frame" src="images/mac.webp" width="2000" height="1500" alt="" loading="lazy">
         </div>
         <div class="cta">
           <a class="pill big" href="https://github.com/CaY-1304/eko-versions/releases/latest/download/Eko.dmg" data-dl><i class="ic" style="--i: url(icones/download.svg)"></i>Télécharger Eko</a>
         </div>
-        <p class="meta"><span data-version>Version 0.1.0</span> · Gratuit · Mac à puce Apple</p>
+        <p class="meta"><span data-version>Version 0.2.1</span> · <span data-size>126 Mo</span> · Gratuit · Mac à puce Apple</p>
       </div>
     </section>
 
