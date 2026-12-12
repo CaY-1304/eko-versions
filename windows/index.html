@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eko pour Windows · Tes sites au rythme de ta journée</title>
+  <meta name="description" content="Retrouve tes sites et tes comptes en un raccourci. Programme tes scènes pour qu’Eko passe tout seul du travail à la détente.">
+  <meta property="og:title" content="Eko pour Windows · Tes sites au rythme de ta journée">
+  <meta property="og:image" content="https://eko-browser.app/images/accueil-fond-clair.webp">
+  <link rel="canonical" href="https://eko-browser.app/windows/">
+  <link rel="alternate" hreflang="fr" href="https://eko-browser.app/windows/">
+  <link rel="alternate" hreflang="en" href="https://eko-browser.app/en/windows/">
+  <link rel="icon" href="../images/favicon.png">
+  <link rel="preload" href="../polices/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../windows/windows.css">
+  <script src="../windows/windows.js" defer></script>
+</head>
+<body id="haut">
+  <header class="top">
+    <a class="brand" href="#haut"><img src="../images/icone.png" alt="" width="36" height="36">Eko</a>
+    <nav aria-label="Navigation principale">
+      <a href="#scenes">Scènes</a><a href="#installer">Installation</a>
+      <a href="../?os=mac">Version Mac</a>
+      <span class="lang"><b aria-current="true">FR</b><a href="../en/windows/" hreflang="en" lang="en" data-lang="en">EN</a></span>
+      <a class="pill small" href="https://github.com/CaY-1304/eko-versions/releases/download/windows-v0.4.0-beta.1/Eko-Setup.exe" data-setup><i class="ic" aria-hidden="true" style="--i:url(../icones/windows.svg)"></i>Télécharger Eko</a>
+    </nav>
+  </header>
+  <main>
+    <section class="opening" id="scenes">
+      <div class="pitch">
+        <p class="eyebrow"><i class="ic" aria-hidden="true" style="--i:url(../icones/windows.svg)"></i> Eko pour Windows <span>Bêta</span></p>
+        <h1>Tes sites,<br>au rythme de<br><em>ta journée.</em></h1>
+        <p class="lead">Retrouve tes sites et tes comptes en un raccourci. Programme tes scènes pour qu’Eko passe tout seul du travail à la détente.</p>
+        <a class="pill big" href="https://github.com/CaY-1304/eko-versions/releases/download/windows-v0.4.0-beta.1/Eko-Setup.exe" data-setup><i class="ic" aria-hidden="true" style="--i:url(../icones/windows.svg)"></i>Télécharger Eko</a>
+        <p class="meta">Gratuit · Windows 11 x64 · <a href="#installer">Bêta non signée</a></p>
+      </div>
+      <div class="demo">
+        <div class="screen">
+          <div class="titlebar"><img src="../images/icone.png" width="18" height="18" alt=""> Eko <span aria-hidden="true">−　□　×</span></div>
+          <div class="view">
+            <div class="banner"><time>09:00</time><span data-date></span></div>
+            <div class="tiles">
+              <button type="button" class="tile" data-pick="0" aria-pressed="true"><span><img src="../images/logos/trello.svg" alt="" width="24" height="24"><img src="../images/logos/dropbox.svg" alt="" width="24" height="24"><img src="../images/logos/zoom.svg" alt="" width="24" height="24"></span><strong>Travail</strong><small>Ctrl + 1</small></button>
+              <button type="button" class="tile" data-pick="1" aria-pressed="false"><span><img src="../images/logos/figma.svg" alt="" width="24" height="24"><img src="../images/logos/notion.svg" alt="" width="24" height="24"><img src="../images/logos/dribbble.svg" alt="" width="24" height="24"></span><strong>Création</strong><small>Ctrl + 2</small></button>
+              <button type="button" class="tile" data-pick="2" aria-pressed="false"><span><img src="../images/logos/spotify.svg" alt="" width="24" height="24"><img src="../images/logos/youtube.svg" alt="" width="24" height="24"><img src="../images/logos/wikipedia.svg" alt="" width="24" height="24"></span><strong>Détente</strong><small>Ctrl + 3</small></button>
+            </div>
+            <div class="dock" aria-live="polite">
+              <div class="workspace"><b>Travail<small>Pro</small></b><img src="../images/logos/trello.svg" alt="Trello" width="32" height="32"><img src="../images/logos/dropbox.svg" alt="Dropbox" width="32" height="32"><img src="../images/logos/zoom.svg" alt="Zoom" width="32" height="32"></div><div class="workspace" hidden><b>Création<small>Pro</small></b><img src="../images/logos/figma.svg" alt="Figma" width="32" height="32"><img src="../images/logos/notion.svg" alt="Notion" width="32" height="32"><img src="../images/logos/dribbble.svg" alt="Dribbble" width="32" height="32"></div><div class="workspace" hidden><b>Détente<small>Perso</small></b><img src="../images/logos/spotify.svg" alt="Spotify" width="32" height="32"><img src="../images/logos/youtube.svg" alt="Youtube" width="32" height="32"><img src="../images/logos/wikipedia.svg" alt="Wikipedia" width="32" height="32"></div>
+              <i class="ic" aria-hidden="true" style="--i:url(../icones/house.svg)"></i><i class="ic" aria-hidden="true" style="--i:url(../icones/magnifying-glass.svg)"></i><time>09:00</time>
+            </div>
+          </div>
+        </div>
+        <div class="switch" role="group" aria-label="Essayer les scènes">
+          <button type="button" aria-pressed="true" data-scene="0"><span>09:00</span>Travail</button><button type="button" aria-pressed="false" data-scene="1"><span>14:00</span>Création</button><button type="button" aria-pressed="false" data-scene="2"><span>19:00</span>Détente</button>
+        </div>
+        <p class="hint"><i class="ic" aria-hidden="true" style="--i:url(../icones/hand-pointer.svg)"></i> Clique sur une heure pour changer de scène.</p>
+      </div>
+    </section>
+    <section class="shortcuts">
+      <div class="intro">
+        <p class="eyebrow">Les raccourcis</p>
+        <h2>Change de scène sans lâcher le clavier.</h2>
+      </div>
+      <dl>
+        <div><dt>Voir toutes les scènes</dt><dd><kbd>Ctrl</kbd><kbd>K</kbd></dd></div>
+        <div><dt>Passer à la première scène</dt><dd><kbd>Ctrl</kbd><kbd>1</kbd></dd></div>
+        <div><dt>Chercher un site ou un favori</dt><dd><kbd>Ctrl</kbd><kbd>L</kbd></dd></div>
+        <div><dt>Personnaliser Eko</dt><dd><kbd>Ctrl</kbd><kbd>,</kbd></dd></div>
+      </dl>
+    </section>
+    <section class="themes">
+      <div class="intro">
+        <p class="eyebrow">Apparence</p>
+        <h2>À chaque espace ses couleurs.</h2>
+        <p>Garde tes comptes pro et perso séparés. Donne à chaque espace son thème, sa police et sa couleur pour savoir où tu es d’un coup d’œil.</p>
+        <div class="swatches" role="group" aria-label="Essayer un thème">
+          <button type="button" data-theme="bascule-clair" aria-pressed="true" style="--sample:#2746fc">Clair</button>
+          <button type="button" data-theme="graphite" aria-pressed="false" style="--sample:#272936">Graphite</button>
+          <button type="button" data-theme="sauge" aria-pressed="false" style="--sample:#4b795f">Sauge</button>
+        </div>
+      </div>
+      <img src="../images/reglages-bascule-clair.webp" loading="lazy" width="2000" height="1250" alt="Aperçu des réglages d’apparence">
+    </section>
+    <section class="install" id="installer">
+      <div class="intro">
+        <p class="eyebrow">Installation</p>
+        <h2>Eko sur ton PC.</h2>
+        <p>Cette bêta gratuite pour Windows 11 x64 est disponible en français et en anglais. Elle n’est pas signée numériquement. Windows peut donc afficher un avertissement ou bloquer son installation.</p>
+      </div>
+      <ol class="guide">
+        <li><b>Télécharge Eko-Setup.exe</b><p>Vérifie que le fichier provient de la page GitHub officielle d’Eko avant de l’ouvrir.</p></li>
+        <li><b>Choisis ta langue</b><p>Lance l’installateur et sélectionne Français ou English. Tu pourras changer la langue de l’app dans Réglages.</p></li>
+        <li><b>Ouvre Eko depuis Démarrer</b><p>Ajoute tes sites avec le bouton + du dock. Choisis ensuite l’espace Pro ou Perso pour chaque scène.</p></li>
+      </ol>
+      <div class="download"><a class="pill big" href="https://github.com/CaY-1304/eko-versions/releases/download/windows-v0.4.0-beta.1/Eko-Setup.exe" data-setup><i class="ic" aria-hidden="true" style="--i:url(../icones/windows.svg)"></i>Télécharger Eko</a><span>0.4.0 bêta 1 · .exe · 124 Mo</span></div>
+    </section>
+    <section class="faq">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Comment vérifier le fichier ?</summary><p>Compare l’empreinte SHA-256 d’Eko-Setup.exe avec celle publiée sur GitHub. <a href="https://github.com/CaY-1304/eko-versions/releases/tag/windows-v0.4.0-beta.1">Voir la version et son empreinte</a></p><p><code class="sha">67404bf8cadfff160f14ca52ae2b1ad6a371b4c91a7037a93e6cccc9ef7e7423</code></p></details>
+      <details><summary>Comment mettre Eko à jour ?</summary><p>Les mises à jour Windows sont manuelles pendant la bêta. Télécharge le nouvel installateur sur cette page, ferme Eko et lance-le.</p></details>
+      <details><summary>Où sont mes données ?</summary><p>Tes scènes, ton historique et tes favoris restent dans ton profil Windows, sous <code>%APPDATA%\Eko</code>.</p></details>
+      <details><summary>Comment signaler un problème ?</summary><p>Ouvre Réglages → Feedback dans Eko. Indique ta version de Windows et les étapes pour reproduire le problème.</p></details>
+      <details><summary>Et sur Mac ?</summary><p><a href="../?os=mac">Télécharger Eko pour Mac à puce Apple</a></p></details>
+    </section>
+  </main>
+  <footer><a class="brand" href="#haut"><img src="../images/icone.png" alt="" width="36" height="36">Eko</a><a href="../?os=mac">Version Mac</a><span class="lang"><b aria-current="true">FR</b><a href="../en/windows/" hreflang="en" lang="en" data-lang="en">EN</a></span></footer>
+</body>
+</html>

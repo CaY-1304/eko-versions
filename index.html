@@ -22,11 +22,17 @@
     // tout de suite, sauf si la personne a choisi le français avec le sélecteur FR / EN (choix retenu dans ce
     // navigateur, « eko-langue »). Les robots des moteurs de recherche restent sur la page demandée.
     (() => {
+      // Un visiteur sur PC peut toujours choisir explicitement la version Mac.
+      const pc = /Windows NT/i.test(navigator.userAgent) && !/bot|crawl|spider/i.test(navigator.userAgent);
+      const mac = new URLSearchParams(location.search).get('os') === 'mac';
+      const query = mac ? '?os=mac' : '';
       let pick = null;
       try { pick = localStorage.getItem('eko-langue'); } catch {}
       const fr = ((navigator.languages && navigator.languages[0]) || navigator.language || 'fr').toLowerCase().startsWith('fr');
       if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
-      if (pick === 'en' || (!pick && !fr)) location.replace('en/' + location.hash);
+      const en = pick === 'en' || (!pick && !fr);
+      if (pc && !mac) location.replace((en ? 'en/windows/' : 'windows/') + location.hash);
+      else if (en) location.replace('en/' + query + location.hash);
     })();
     // Animations : seulement si la personne n'a pas demandé à réduire les mouvements.
     // Filet : si le script des animations ne se charge pas, tout redevient visible.
@@ -67,6 +73,7 @@
         <a class="link" href="#installer">Comment l'installer <i class="ic" style="--i: url(icones/arrow-right.svg)"></i></a>
       </div>
       <p class="meta"><span data-version>Version 0.1.0</span> · Gratuit · Mac à puce Apple</p>
+      <p class="meta"><a href="windows/">Eko pour Windows</a></p>
       <!-- La grande fenêtre d'Eko : au défilement, elle grandit jusqu'à toute la largeur, comme si on entrait dans Eko -->
       <figure class="grow">
         <div class="grow-win"><img src="images/accueil-fond-clair.webp" width="2000" height="1250" alt="L'accueil d'Eko : grande heure en pixels, puis les réunions d'aujourd'hui et de demain, la première en cours, en orange."></div>
@@ -284,7 +291,10 @@
     // Sélecteur FR / EN : le choix est retenu, et on arrive à la même section de l'autre page.
     document.querySelectorAll('[data-lang]').forEach((a) => a.addEventListener('click', () => {
       try { localStorage.setItem('eko-langue', a.dataset.lang); } catch {}
-      a.href = a.getAttribute('href').split('#')[0] + location.hash;
+      const target = new URL(a.href);
+      if (new URLSearchParams(location.search).get('os') === 'mac') target.searchParams.set('os', 'mac');
+      target.hash = location.hash;
+      a.href = target.href;
     }));
     // La dernière version publiée (numéro et taille du DMG), demandée à GitHub. Sans réponse, le texte de la page reste.
     fetch('https://api.github.com/repos/CaY-1304/eko-versions/releases/latest')

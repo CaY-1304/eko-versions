@@ -22,9 +22,14 @@
     // Langue : c'est la page anglaise. On n'en part que si la personne a choisi le français avec le sélecteur FR / EN
     // (choix retenu dans ce navigateur, « eko-langue ») : un lien vers la page anglaise reste en anglais.
     (() => {
+      // Un visiteur sur PC peut toujours choisir explicitement la version Mac.
+      const pc = /Windows NT/i.test(navigator.userAgent) && !/bot|crawl|spider/i.test(navigator.userAgent);
+      const mac = new URLSearchParams(location.search).get('os') === 'mac';
+      const query = mac ? '?os=mac' : '';
       let pick = null;
       try { pick = localStorage.getItem('eko-langue'); } catch {}
-      if (pick === 'fr') location.replace('../' + location.hash);
+      if (pc && !mac) location.replace((pick === 'fr' ? '../windows/' : 'windows/') + location.hash);
+      else if (pick === 'fr') location.replace('../' + query + location.hash);
     })();
     // Animations : seulement si la personne n'a pas demandé à réduire les mouvements.
     // Filet : si le script des animations ne se charge pas, tout redevient visible.
@@ -66,6 +71,7 @@
         <a class="link" href="#installer">How to install it <i class="ic" style="--i: url(../icones/arrow-right.svg)"></i></a>
       </div>
       <p class="meta"><span data-version>Version 0.1.0</span> · Free · Mac with Apple silicon</p>
+      <p class="meta"><a href="windows/">Eko for Windows</a></p>
       <!-- La grande fenêtre d'Eko : au défilement, elle grandit, comme si on entrait dans Eko -->
       <figure class="grow">
         <div class="grow-win"><img src="../images/en/accueil-fond-clair.webp" width="2000" height="1250" alt="Eko's home: a big pixel clock, then today's and tomorrow's meetings, the first one under way, in orange."></div>
@@ -283,7 +289,10 @@
     // Sélecteur FR / EN : le choix est retenu, et on arrive à la même section de l'autre page.
     document.querySelectorAll('[data-lang]').forEach((a) => a.addEventListener('click', () => {
       try { localStorage.setItem('eko-langue', a.dataset.lang); } catch {}
-      a.href = a.getAttribute('href').split('#')[0] + location.hash;
+      const target = new URL(a.href);
+      if (new URLSearchParams(location.search).get('os') === 'mac') target.searchParams.set('os', 'mac');
+      target.hash = location.hash;
+      a.href = target.href;
     }));
     // La dernière version publiée (numéro et taille du DMG), demandée à GitHub. Sans réponse, le texte de la page reste.
     // Le DMG à fenêtre anglaise (Eko-en.dmg) existe à partir de la version 0.3.0 : s'il est dans la dernière version,
