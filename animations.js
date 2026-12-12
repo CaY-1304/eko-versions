@@ -7,6 +7,10 @@
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   const fine = matchMedia('(pointer: fine)').matches; // une vraie souris (pas un écran tactile)
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  // La page existe en deux langues (index.html en français, en/index.html en anglais) : les textes que ce script
+  // écrit lui-même prennent la langue de la page. L(« français », « anglais »).
+  const EN = root.lang === 'en';
+  const L = (fr, en) => (EN ? en : fr);
 
   // --- Titres : chaque mot dans sa propre boîte, pour les faire arriver un par un ---
   function splitWords(el) {
@@ -195,7 +199,7 @@
     const img = stage.querySelector('img');
     const proImg = img.cloneNode();
     proImg.src = img.src.replace('cartes-sombre', 'cartes-clair');
-    proImg.alt = 'Les mêmes cartes vues depuis une scène de l\'espace Pro : le dock est clair.';
+    proImg.alt = L('Les mêmes cartes vues depuis une scène de l\'espace Pro : le dock est clair.', 'The same cards seen from a scene in the Pro space: the dock is light.');
     proImg.classList.add('alt');
     img.after(proImg);
     const night = document.createElement('i');
@@ -205,8 +209,8 @@
     const sw = document.createElement('div');
     sw.className = 'switch';
     sw.setAttribute('role', 'group');
-    sw.setAttribute('aria-label', 'Espace affiché');
-    sw.innerHTML = `<button type="button" data-mode="pro">${icon('sun')}Pro</button><button type="button" data-mode="perso">${icon('moon')}Perso</button><i class="knob" aria-hidden="true"></i>`;
+    sw.setAttribute('aria-label', L('Espace affiché', 'Space shown'));
+    sw.innerHTML = `<button type="button" data-mode="pro">${icon('sun')}Pro</button><button type="button" data-mode="perso">${icon('moon')}${L('Perso', 'Personal')}</button><i class="knob" aria-hidden="true"></i>`;
     dark.querySelector('.intro').append(sw);
     const [proBtn, persoBtn] = sw.querySelectorAll('button');
     const knob = sw.querySelector('.knob');
@@ -263,7 +267,7 @@
   const settingsWin = document.querySelector('#reglages .window');
   if (settingsWin) {
     // id, nom, puis le fond et l'accent du thème (repris de apparence.js), pour les pastilles de couleur
-    const THEMES = [['bascule-clair', 'Bascule clair', '#E9ECFF', '#2746FC'], ['bascule-sombre', 'Bascule sombre', '#060A1C', '#8194FF'], ['papier', 'Papier', '#F1ECE3', '#C2502E'], ['sauge', 'Sauge', '#E6EEE8', '#2F7D4F'], ['graphite', 'Graphite', '#111113', '#F5A524'], ['encre', 'Encre', '#000000', '#FE6948']];
+    const THEMES = [['bascule-clair', L('Bascule clair', 'Bascule light'), '#E9ECFF', '#2746FC'], ['bascule-sombre', L('Bascule sombre', 'Bascule dark'), '#060A1C', '#8194FF'], ['papier', L('Papier', 'Paper'), '#F1ECE3', '#C2502E'], ['sauge', L('Sauge', 'Sage'), '#E6EEE8', '#2F7D4F'], ['graphite', 'Graphite', '#111113', '#F5A524'], ['encre', L('Encre', 'Ink'), '#000000', '#FE6948']];
     // Place des six cartes de thème dans la photo (fenêtre de 1440 × 900, mesurée dans Eko)
     const CARDS = [[468, 492], [660, 492], [851, 492], [1043, 492], [468, 623], [660, 623]];
     const first = settingsWin.querySelector('img');
@@ -272,7 +276,7 @@
       if (i === 0) { first.classList.add('on'); return first; }
       const im = first.cloneNode();
       im.src = `${base}reglages-${id}.webp`;
-      im.alt = `Les réglages d'Eko avec le thème ${name}.`;
+      im.alt = L(`Les réglages d'Eko avec le thème ${name}.`, `Eko's settings with the ${name} theme.`);
       im.loading = 'lazy';
       im.classList.remove('on');
       im.setAttribute('aria-hidden', 'true');
@@ -301,20 +305,20 @@
     settingsWin.classList.add('themes-on');
     const hint = document.createElement('p');
     hint.className = 'try';
-    hint.innerHTML = `${icon('hand-pointer')}Choisis un thème pour l'essayer, dans la fenêtre ou dessous.`;
+    hint.innerHTML = icon('hand-pointer') + L('Choisis un thème pour l\'essayer, dans la fenêtre ou dessous.', 'Pick a theme to try it, in the window or below.');
     settingsWin.parentElement.querySelector('.intro').append(hint);
     // Les pastilles de couleur, comme les coloris d'un Mac, et le nom du thème choisi
     const swatches = document.createElement('div');
     swatches.className = 'swatches';
     swatches.setAttribute('role', 'group');
-    swatches.setAttribute('aria-label', 'Thèmes');
+    swatches.setAttribute('aria-label', L('Thèmes', 'Themes'));
     const dots = THEMES.map(([, name, g, a], i) => {
       const d = document.createElement('button');
       d.type = 'button';
       d.className = 'sw';
       d.style.setProperty('--g', g);
       d.style.setProperty('--a', a);
-      d.setAttribute('aria-label', 'Essayer le thème ' + name);
+      d.setAttribute('aria-label', L(`Essayer le thème ${name}`, `Try the ${name} theme`));
       d.setAttribute('aria-pressed', String(i === 0));
       swatches.append(d);
       return d;
@@ -373,10 +377,10 @@
     const q = (sel) => screen.querySelector(sel);
     const pill = q('.eko-name b'), pillSub = q('.eko-name small'), clock = q('.eko-clock b'), next = q('.eko-clock small');
     const tiles = $$('.eko-tiles i', screen), cur = q('.eko-cursor');
-    const LOGOS = 'images/logos/';
+    const LOGOS = (EN ? '../' : '') + 'images/logos/';
     const SCENES = {
-      day: { name: 'Création', sub: 'Scène · Pro', time: '18:59', apps: ['figma', 'notion', 'dribbble'] },
-      night: { name: 'Détente', sub: 'Scène · Perso', time: '19:00', apps: ['youtube', 'wikipedia', 'spotify'] },
+      day: { name: L('Création', 'Create'), sub: L('Scène · Pro', 'Scene · Pro'), time: '18:59', apps: ['figma', 'notion', 'dribbble'] },
+      night: { name: L('Détente', 'Downtime'), sub: L('Scène · Perso', 'Scene · Personal'), time: '19:00', apps: ['youtube', 'wikipedia', 'spotify'] },
     };
     const scene = (which) => {
       const sc = SCENES[which];
@@ -472,12 +476,12 @@
   }
 
   // --- Sommaire flottant : après l'ouverture, il suit la lecture ; il se retire devant le dernier bouton ---
-  const TOC = [['#scenes', 'Scènes'], ['#espaces', 'Espaces'], ['#accueil', 'Accueil'], ['#tout', 'Fonctions'], ['#reglages', 'Réglages']];
+  const TOC = [['#scenes', L('Scènes', 'Scenes')], ['#espaces', L('Espaces', 'Spaces')], ['#accueil', L('Accueil', 'Home')], ['#tout', L('Fonctions', 'Features')], ['#reglages', L('Réglages', 'Settings')]];
   const dlHref = (document.querySelector('[data-dl]') || {}).href || '#installer';
   const toc = document.createElement('nav');
   toc.className = 'toc';
-  toc.setAttribute('aria-label', 'Sommaire');
-  toc.innerHTML = `<div class="toc-in"><i class="toc-knob" aria-hidden="true"></i>${TOC.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}<a class="pill small" href="${dlHref}" data-dl>${icon('download')}Télécharger</a></div>`;
+  toc.setAttribute('aria-label', L('Sommaire', 'Contents'));
+  toc.innerHTML = `<div class="toc-in"><i class="toc-knob" aria-hidden="true"></i>${TOC.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}<a class="pill small" href="${dlHref}" data-dl>${icon('download')}${L('Télécharger', 'Download')}</a></div>`;
   document.body.append(toc);
   const tocIn = toc.querySelector('.toc-in'), tocKnob = toc.querySelector('.toc-knob');
   const tocLinks = $$('a:not(.pill)', toc).map((a) => [a, document.querySelector(a.getAttribute('href'))]).filter(([, s]) => s);

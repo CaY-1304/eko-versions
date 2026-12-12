@@ -10,11 +10,24 @@
   <meta property="og:image" content="https://eko-browser.app/images/cartes-clair.webp">
   <meta property="og:url" content="https://eko-browser.app/">
   <meta name="theme-color" content="#FFFFFF">
+  <link rel="alternate" hreflang="fr" href="https://eko-browser.app/">
+  <link rel="alternate" hreflang="en" href="https://eko-browser.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://eko-browser.app/en/">
   <link rel="icon" href="images/favicon.png">
   <link rel="preload" href="polices/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="animations.css">
   <script>
+    // Langue : la page existe aussi en anglais (en/index.html). Un navigateur qui n'est pas réglé en français y va
+    // tout de suite, sauf si la personne a choisi le français avec le sélecteur FR / EN (choix retenu dans ce
+    // navigateur, « eko-langue »). Les robots des moteurs de recherche restent sur la page demandée.
+    (() => {
+      let pick = null;
+      try { pick = localStorage.getItem('eko-langue'); } catch {}
+      const fr = ((navigator.languages && navigator.languages[0]) || navigator.language || 'fr').toLowerCase().startsWith('fr');
+      if (/bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+      if (pick === 'en' || (!pick && !fr)) location.replace('en/' + location.hash);
+    })();
     // Animations : seulement si la personne n'a pas demandé à réduire les mouvements.
     // Filet : si le script des animations ne se charge pas, tout redevient visible.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -35,6 +48,7 @@
       <a href="#espaces">Espaces</a>
       <a href="#tout">Fonctions</a>
       <a href="#installer">Installer</a>
+      <span class="lang"><b aria-current="true">FR</b><a href="en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a></span>
       <a class="pill small" href="https://github.com/CaY-1304/eko-versions/releases/latest/download/Eko.dmg" data-dl><i class="ic" style="--i: url(icones/download.svg)"></i>Télécharger</a>
     </nav>
   </header>
@@ -173,7 +187,7 @@
       <div class="intro">
         <p class="eyebrow">Réglages</p>
         <h2>À ton goût, espace par espace.</h2>
-        <p>Six thèmes, huit couleurs d'accent, sept polices (ou celles de ton Mac), la taille du texte. La place du dock, ses masquages, la sensibilité des gestes, le moteur de recherche. Chaque changement s'applique tout de suite, sans bouton « Enregistrer ».</p>
+        <p>Six thèmes, huit couleurs d'accent, sept polices (ou celles de ton Mac), la taille du texte. La place du dock, ses masquages, la sensibilité des gestes, le moteur de recherche, le français ou l'anglais. Chaque changement s'applique tout de suite, sans bouton « Enregistrer ».</p>
       </div>
       <figure class="window"><img src="images/reglages-bascule-clair.webp" width="2000" height="1250" alt="Les réglages d'Eko, section Apparence : un aperçu, puis six thèmes (Bascule clair, Bascule sombre, Papier, Sauge, Graphite, Encre)." loading="lazy"></figure>
     </section>
@@ -253,6 +267,7 @@
       <details><summary>Que devient ce que je fais dans Eko ?</summary><p>Tout reste sur ton Mac : tes scènes, ton historique, tes connexions. Eko n'a pas de serveur et ne collecte rien. Il ne se connecte lui-même qu'à GitHub (pour voir s'il existe une nouvelle version), aux listes de son bloqueur de publicités, et à ton Google Agenda si tu le relies.</p></details>
       <details><summary>Sur quoi Eko est-il construit ?</summary><p>Sur Chromium, le moteur de Chrome, grâce à Electron : les sites s'affichent et fonctionnent comme dans Chrome.</p></details>
       <details><summary>Et sur un Mac Intel ?</summary><p>Pas pour l'instant : Eko fonctionne sur les Mac à puce Apple (M1 et suivants), avec macOS 13 (Ventura) ou plus récent.</p></details>
+      <details><summary>Eko existe-t-il en anglais ?</summary><p>Oui : Eko parle français et anglais. Il suit la langue de ton Mac, et tu peux la changer dans les Réglages, section Langue.</p></details>
       <details><summary>Pourquoi macOS dit-il qu'Eko n'est pas vérifié ?</summary><p>Parce qu'Eko n'est pas validé par Apple : il faudrait un compte développeur Apple, à 99 € par an, pour une app gratuite. Eko est signé avec son propre certificat : c'est lui qui garantit que chaque mise à jour vient du même auteur, et qu'aucune version modifiée ne peut s'installer à sa place. macOS ne connaît pas ce certificat, d'où l'autorisation à donner une seule fois.</p></details>
       <details><summary>Comment désinstaller Eko ?</summary><p>Mets Eko à la corbeille depuis Applications. Ses données sont dans le dossier <code>~/Library/Application Support/Eko</code> : supprime-le aussi pour tout effacer.</p></details>
     </section>
@@ -261,10 +276,16 @@
   <footer>
     <a class="brand" href="#"><img src="images/icone.png" alt="" width="28" height="28"><span>Eko</span></a>
     <p><span data-version>Version 0.1.0</span> · <a href="https://github.com/CaY-1304/eko-versions/releases">Toutes les versions</a></p>
+    <span class="lang"><b aria-current="true">FR</b><a href="en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a></span>
     <p class="credits">Polices Bricolage Grotesque et Pixelify Sans (licence OFL) · Icônes Font Awesome (CC BY 4.0)</p>
   </footer>
 
   <script>
+    // Sélecteur FR / EN : le choix est retenu, et on arrive à la même section de l'autre page.
+    document.querySelectorAll('[data-lang]').forEach((a) => a.addEventListener('click', () => {
+      try { localStorage.setItem('eko-langue', a.dataset.lang); } catch {}
+      a.href = a.getAttribute('href').split('#')[0] + location.hash;
+    }));
     // La dernière version publiée (numéro et taille du DMG), demandée à GitHub. Sans réponse, le texte de la page reste.
     fetch('https://api.github.com/repos/CaY-1304/eko-versions/releases/latest')
       .then((r) => (r.ok ? r.json() : null))
