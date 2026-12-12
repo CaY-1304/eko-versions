@@ -377,7 +377,7 @@
     const q = (sel) => screen.querySelector(sel);
     const pill = q('.eko-name b'), pillSub = q('.eko-name small'), clock = q('.eko-clock b'), next = q('.eko-clock small');
     const tiles = $$('.eko-tiles i', screen), cur = q('.eko-cursor');
-    const LOGOS = (EN ? '../' : '') + 'images/logos/';
+    const LOGOS = new URL('.', tiles[0].querySelector('img').src).href;
     const SCENES = {
       day: { name: L('Création', 'Create'), sub: L('Scène · Pro', 'Scene · Pro'), time: '18:59', apps: ['figma', 'notion', 'dribbble'] },
       night: { name: L('Détente', 'Downtime'), sub: L('Scène · Perso', 'Scene · Personal'), time: '19:00', apps: ['youtube', 'wikipedia', 'spotify'] },

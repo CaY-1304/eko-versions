@@ -47,7 +47,7 @@
       sheet.classList.remove('on');
       drop.classList.remove('gulp');
       // Dans la langue de la page (index.html en français, en/index.html en anglais)
-      title.textContent = document.documentElement.lang === 'en' ? 'Here it comes: Eko is landing in your Downloads.' : 'C\'est parti : Eko.dmg arrive dans tes Téléchargements.';
+      title.textContent = title.dataset.done || (document.documentElement.lang === 'en' ? 'Here it comes: Eko is landing in your Downloads.' : 'C\'est parti : Eko.dmg arrive dans tes Téléchargements.');
     }, 1500);
     setTimeout(() => { title.textContent = TITLE; busy = false; }, 8000);
   };

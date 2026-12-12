@@ -1,34 +1,31 @@
-// Comme sur la page Mac, on garde la langue et la section choisies.
+// Le sélecteur conserve la langue et la section comme sur la page Mac.
 document.querySelectorAll('[data-lang]').forEach((a) => a.addEventListener('click', () => {
   try { localStorage.setItem('eko-langue', a.dataset.lang); } catch {}
   a.hash = location.hash;
 }));
 
-// Cliquer sur une carte ou sur une heure change le dock et les comptes de l'aperçu.
-const times = document.querySelectorAll('[data-scene]');
-const cards = document.querySelectorAll('[data-pick]');
-const spaces = document.querySelectorAll('.workspace');
-function showScene(index) {
-  for (const buttons of [times, cards]) {
-    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
-  }
-  spaces.forEach((space, i) => { space.hidden = i !== index; });
-  document.querySelector('.screen').classList.toggle('after', index === 2);
-  document.querySelectorAll('.view time').forEach((clock) => {
-    clock.textContent = times[index].querySelector('span').textContent;
+// Les captures partagées avec le Mac montrent la touche Commande.
+// Poser Ctrl sur les quatre raccourcis en gardant le mouvement et les proportions de chaque image.
+document.querySelectorAll('.eko-cards, .stage img').forEach((img) => {
+  const small = img.classList.contains('eko-cards');
+  const dark = img.src.includes('cartes-sombre');
+  const frame = document.createElement('div');
+  frame.className = small ? 'eko-cards' : 'pc-cards' + (dark ? ' perso-cards' : ' pro-cards');
+  img.classList.remove('eko-cards');
+  img.replaceWith(frame);
+  frame.append(img);
+  // Positions du bord droit et du centre des raccourcis, mesurées à 1100 px de large.
+  // Les captures anglaises n'ont pas le même cadrage que les françaises.
+  const en = document.documentElement.lang === 'en';
+  const positions = small && !en ? [[259,188],[527,173],[795,188],[1064,188]]
+    : dark ? [[259,183],[515,183],[772,183],[1032,169]]
+    : [[266,196],[528,182],[791,196],[1054,196]];
+  positions.forEach(([x, y], i) => {
+    const key = document.createElement('span');
+    key.textContent = 'Ctrl+' + (i + 1);
+    key.style.right = (100 - x / 11) + '%';
+    key.style.top = ((y + (dark && en ? 9 : 0)) / 11) + 'cqw';
+    key.setAttribute('aria-hidden', 'true');
+    frame.append(key);
   });
-}
-for (const buttons of [times, cards]) buttons.forEach((b, i) => b.addEventListener('click', () => showScene(i)));
-
-const themes = document.querySelectorAll('[data-theme]');
-const preview = document.querySelector('.themes img');
-themes.forEach((button) => button.addEventListener('click', () => {
-  themes.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-  preview.src = new URL('reglages-' + button.dataset.theme + '.webp', preview.src).href;
-}));
-
-// La date de la démo suit le calendrier du visiteur.
-document.querySelector('[data-date]').textContent = new Intl.DateTimeFormat(
-  document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-GB',
-  { weekday: 'long', month: 'long', day: 'numeric' },
-).format(new Date());
+});
