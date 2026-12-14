@@ -21,6 +21,30 @@
   <link rel="stylesheet" href="../../animations.css">
   <link rel="stylesheet" href="../../windows/windows.css">
   <script>
+    // Provenance : le site d'où vient la personne (ou ?ref= sur un lien partagé : ?ref=instagram), gardé le temps
+    // de l'onglet (sessionStorage : ni cookie, ni envoi). Seul ce nom de site part, avec un clic sur Télécharger, vers
+    // le relais qui compte les téléchargements (dl.eko-browser.app, voir empaquetage/telechargements).
+    (() => {
+      try {
+        const q = new URLSearchParams(location.search);
+        let via = q.get('ref') || q.get('utm_source');
+        if (!via && document.referrer) {
+          const h = new URL(document.referrer).hostname;
+          if (h !== location.hostname && !/(^|\.)eko-browser\.app$/.test(h)) via = h;
+        }
+        if (via && !sessionStorage.getItem('eko-via')) sessionStorage.setItem('eko-via', via.slice(0, 80));
+      } catch {}
+      // Au moment du clic (aussi le clic fabriqué par la fenêtre du DMG), le lien emporte la provenance
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a[href^="https://dl.eko-browser.app/"]');
+        if (!a) return;
+        let via = null;
+        try { via = sessionStorage.getItem('eko-via'); } catch {}
+        const u = new URL(a.href);
+        u.searchParams.set('via', via || 'direct');
+        a.href = u.href;
+      }, true);
+    })();
     // Animations : seulement si la personne n'a pas demandé à réduire les mouvements.
     // Filet : si le script des animations ne se charge pas, tout redevient visible.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -42,7 +66,7 @@
       <a href="#tout">Features</a>
       <a href="#installer">Install</a>
       <span class="lang"><a href="../../windows/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a><b aria-current="true">EN</b></span>
-      <a class="pill small" href="https://github.com/CaY-1304/eko-versions/releases/download/windows-v0.5.0-beta.1/Eko-Setup.exe" data-dl><i class="ic" style="--i: url(../../icones/download.svg)"></i>Download</a>
+      <a class="pill small" href="https://dl.eko-browser.app/windows-en/0.5.0-beta.1" data-dl><i class="ic" style="--i: url(../../icones/download.svg)"></i>Download</a>
     </nav>
   </header>
 
@@ -54,7 +78,7 @@
       <h1>A browser organized<br>around <span class="chip"><span class="sr-only">your day.</span><span class="words" aria-hidden="true"><span><i class="ic" style="--i: url(../../icones/clock.svg)"></i>your day</span><span><i class="ic" style="--i: url(../../icones/user-group.svg)"></i>your accounts</span><span><i class="ic" style="--i: url(../../icones/sliders.svg)"></i>your taste</span></span></span></h1>
       <p class="lead">Eko sorts your sites into <b>scenes</b>: one for work, one for making things, one for winding down. Each with its own apps, layout and accounts. When its time comes, it shows up on its own.</p>
       <div class="cta">
-        <a class="pill big" href="https://github.com/CaY-1304/eko-versions/releases/download/windows-v0.5.0-beta.1/Eko-Setup.exe" data-dl>
+        <a class="pill big" href="https://dl.eko-browser.app/windows-en/0.5.0-beta.1" data-dl>
           <i class="ic" style="--i: url(../../icones/windows.svg)"></i>Download Eko
         </a>
         <a class="link" href="#installer">How to install it <i class="ic" style="--i: url(../../icones/arrow-right.svg)"></i></a>
@@ -240,7 +264,7 @@
           </div>
         </div>
         <div class="cta">
-          <a class="pill big" href="https://github.com/CaY-1304/eko-versions/releases/download/windows-v0.5.0-beta.1/Eko-Setup.exe" data-dl><i class="ic" style="--i: url(../../icones/download.svg)"></i>Download Eko</a>
+          <a class="pill big" href="https://dl.eko-browser.app/windows-en/0.5.0-beta.1" data-dl><i class="ic" style="--i: url(../../icones/download.svg)"></i>Download Eko</a>
         </div>
         <p class="meta"><span data-version>Version 0.5.0-beta.1</span> · <span data-size>124 MB</span> · Free · Windows 11 x64 · Unsigned beta</p>
       </div>
