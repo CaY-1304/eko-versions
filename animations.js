@@ -476,7 +476,7 @@
   }
 
   // --- Sommaire flottant : après l'ouverture, il suit la lecture ; il se retire devant le dernier bouton ---
-  const TOC = [['#scenes', L('Scènes', 'Scenes')], ['#espaces', L('Espaces', 'Spaces')], ['#accueil', L('Accueil', 'Home')], ['#tout', L('Fonctions', 'Features')], ['#reglages', L('Réglages', 'Settings')]];
+  const TOC = [['#scenes', L('Scènes', 'Scenes')], ['#espaces', L('Espaces', 'Spaces')], ['#arc', 'Arc'], ['#accueil', L('Accueil', 'Home')], ['#tout', L('Fonctions', 'Features')], ['#reglages', L('Réglages', 'Settings')]];
   const dlHref = (document.querySelector('[data-dl]') || {}).href || '#installer';
   const toc = document.createElement('nav');
   toc.className = 'toc';

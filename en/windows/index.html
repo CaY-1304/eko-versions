@@ -84,7 +84,7 @@
         <a class="link" href="#installer">How to install it <i class="ic" style="--i: url(../../icones/arrow-right.svg)"></i></a>
       </div>
       <p class="meta"><span data-version>Version 0.5.0-beta.1</span> · Free · Windows 11 x64 · Unsigned beta</p>
-      <p class="meta"><a href="../?os=mac">Eko for Mac</a></p>
+      <p class="meta"><a href="../?os=mac">Eko for Mac</a> · <a href="#arc">Leaving Arc?</a></p>
       <!-- La grande fenêtre d'Eko : au défilement, elle grandit, comme si on entrait dans Eko -->
       <figure class="grow">
         <div class="grow-win"><img src="../../images/en/accueil-fond-clair.webp" width="2000" height="1250" alt="Eko's home: a big pixel clock, then today's and tomorrow's meetings, the first one under way, in orange."></div>
@@ -168,6 +168,44 @@
         <p>Every scene belongs to a space. Your work Google account lives in Pro, your personal one in Personal: both signed in at once, no more logging out and back in. And each space has its own look: going from a Pro scene to a Personal one switches Eko from light to dark.</p>
       </div>
       <figure class="stage"><img src="../../images/en/cartes-sombre.webp" width="2200" height="701" alt="The same cards seen from the Downtime scene, in the Personal space: the dock has turned dark." loading="lazy"></figure>
+    </section>
+
+    <!-- Tu quittes Arc ? Un espace d'Arc, dessiné en HTML, devient une scène d'Eko (import ajouté à la version 0.5.16) -->
+    <section class="split reverse" id="arc">
+      <div class="intro">
+        <p class="eyebrow">Leaving Arc?</p>
+        <h2>Your spaces become scenes.</h2>
+        <p>Arc ends on 22 December 2026. In Eko, Bookmarks menu, “Import Arc Spaces as Scenes”: each space becomes a scene, its pinned tabs become apps, and tabs from the same site go into a single app. You choose the space that gets them, Pro or Personal, and so which accounts they use.</p>
+        <p>Your Arc bookmarks come over too. Your passwords and sign-ins stay in Arc: you sign in once in Eko.</p>
+      </div>
+      <figure class="arc-move" role="img" aria-label="An Arc space, “Work”, with its pinned tabs and a folder, becomes Eko’s Work scene: the two Notion pages make a single app with two tabs.">
+        <div class="arc-side" aria-hidden="true">
+          <p class="arc-label">Arc</p>
+          <p class="arc-space"><i></i>Work</p>
+          <ul>
+            <li><img src="../../images/logos/notion.svg" alt="">Monthly plan</li>
+            <li class="arc-folder"><i class="ic" style="--i: url(../../icones/layer-group.svg)"></i>Docs</li>
+            <li class="arc-in"><img src="../../images/logos/notion.svg" alt="">Budget 2027</li>
+            <li class="arc-in"><img src="../../images/logos/figma.svg" alt="">Poster</li>
+            <li><img src="../../images/logos/github.svg" alt="">eko</li>
+            <li><img src="../../images/logos/trello.svg" alt="">Sprint</li>
+          </ul>
+        </div>
+        <i class="ic arc-arrow" aria-hidden="true" style="--i: url(../../icones/arrow-right.svg)"></i>
+        <div class="arc-eko" aria-hidden="true">
+          <p class="arc-label">Eko</p>
+          <div class="arc-card">
+            <div class="arc-thumb"><img src="../../images/logos/notion.svg" alt=""></div>
+            <p class="arc-name">Work<small>Scene · Pro</small></p>
+          </div>
+          <div class="arc-dock">
+            <span class="on"><img src="../../images/logos/notion.svg" alt=""><b>2</b></span>
+            <span><img src="../../images/logos/figma.svg" alt=""></span>
+            <span><img src="../../images/logos/github.svg" alt=""></span>
+            <span><img src="../../images/logos/trello.svg" alt=""></span>
+          </div>
+        </div>
+      </figure>
     </section>
 
     <!-- L'accueil -->
