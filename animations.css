@@ -52,6 +52,7 @@
 
 /* --- 4. Cartes : une lumière douce suit la souris, l'icône bouge au survol --- */
 .anim :is(.points li, .grid li) { background: radial-gradient(260px circle at var(--mx, -400px) var(--my, -400px), rgba(255, 255, 255, .8), transparent 70%), var(--surface); }
+.anim .looks .points li { background: var(--ground); }
 .anim .grid li:hover { background: radial-gradient(260px circle at var(--mx, -400px) var(--my, -400px), rgba(255, 255, 255, .7), transparent 70%), var(--soft); }
 .anim :is(.points li, .grid li):hover .ic::after { animation: wiggle .7s var(--out); }
 @keyframes wiggle { 0% { rotate: 0deg; scale: 1; } 30% { rotate: -14deg; scale: 1.18; } 60% { rotate: 8deg; } 100% { rotate: 0deg; scale: 1; } }

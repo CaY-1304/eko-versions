@@ -268,9 +268,13 @@
   if (settingsWin) {
     // id, nom, puis le fond et l'accent du thème (repris de apparence.js), pour les pastilles de couleur
     const THEMES = [['bascule-clair', L('Bascule clair', 'Bascule light'), '#E9ECFF', '#2746FC'], ['bascule-sombre', L('Bascule sombre', 'Bascule dark'), '#060A1C', '#8194FF'], ['papier', L('Papier', 'Paper'), '#F1ECE3', '#C2502E'], ['sauge', L('Sauge', 'Sage'), '#E6EEE8', '#2F7D4F'], ['graphite', 'Graphite', '#111113', '#F5A524'], ['encre', L('Encre', 'Ink'), '#000000', '#FE6948']];
-    // Place des six cartes de thème dans la photo (fenêtre de 1440 × 900, mesurée dans Eko)
-    const CARDS = [[468, 492], [660, 492], [851, 492], [1043, 492], [468, 623], [660, 623]];
     const first = settingsWin.querySelector('img');
+    // Place des six cartes de thème dans la photo, mesurée dans Eko : fenêtre de 1680 × 1050 (la rangée est un peu plus haut
+    // en anglais, où un texte tient sur une ligne). Les pages Windows gardent les photos d'avant l'habillage Verre, que leur
+    // version n'a pas encore : fenêtre de 1440 × 900.
+    const before = first.src.includes('/avant-verre/');
+    const [CW, CH, CX, CY] = before ? [1440, 900, 468, 492] : [1680, 1050, 588, L(700, 665)];
+    const CARDS = [[0, 0], [192, 0], [383, 0], [575, 0], [0, before ? 131 : 130], [192, before ? 131 : 130]].map(([x, y]) => [CX + x, CY + y]);
     const base = first.src.replace(/reglages-[a-z-]+\.webp$/, '');
     const shots = THEMES.map(([id, name], i) => {
       if (i === 0) { first.classList.add('on'); return first; }
@@ -290,10 +294,10 @@
       // Raccourci pour la souris : au clavier et pour les lecteurs d'écran, ce sont les pastilles dessous
       b.tabIndex = -1;
       b.setAttribute('aria-hidden', 'true');
-      b.style.left = (CARDS[i][0] / 1440 * 100) + '%';
-      b.style.top = (CARDS[i][1] / 900 * 100) + '%';
-      b.style.width = (182 / 1440 * 100) + '%';
-      b.style.height = (120 / 900 * 100) + '%';
+      b.style.left = (CARDS[i][0] / CW * 100) + '%';
+      b.style.top = (CARDS[i][1] / CH * 100) + '%';
+      b.style.width = (182 / CW * 100) + '%';
+      b.style.height = (120 / CH * 100) + '%';
       settingsWin.append(b);
       return b;
     });
@@ -476,7 +480,7 @@
   }
 
   // --- Sommaire flottant : après l'ouverture, il suit la lecture ; il se retire devant le dernier bouton ---
-  const TOC = [['#scenes', L('Scènes', 'Scenes')], ['#espaces', L('Espaces', 'Spaces')], ['#arc', 'Arc'], ['#accueil', L('Accueil', 'Home')], ['#tout', L('Fonctions', 'Features')], ['#reglages', L('Réglages', 'Settings')]];
+  const TOC = [['#scenes', L('Scènes', 'Scenes')], ['#espaces', L('Espaces', 'Spaces')], ['#arc', 'Arc'], ['#accueil', L('Accueil', 'Home')], ['#tout', L('Fonctions', 'Features')], ['#habillage', L('Habillage', 'Look')], ['#reglages', L('Réglages', 'Settings')]].filter(([h]) => document.querySelector(h));
   const dlHref = (document.querySelector('[data-dl]') || {}).href || '#installer';
   const toc = document.createElement('nav');
   toc.className = 'toc';

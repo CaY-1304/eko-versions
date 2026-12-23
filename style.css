@@ -148,6 +148,26 @@ footer .credits { margin-left: auto; font-size: 13px; }
 .arc-dock img { width: 24px; height: 24px; }
 .arc-dock b { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; min-width: 20px; height: 20px; border-radius: 10px; background: var(--ground); color: var(--ink); font: 400 12px/1 'Pixelify', monospace; box-shadow: 0 0 0 1px var(--soft); }
 
+/* Habillage : une fenêtre d'Eko posée sur un fond d'écran, celui qui était derrière quand les photos ont été prises (le
+   verre en a donc la teinte, au bon endroit). Les boutons viennent de habillage.js. */
+.closer.looks { background: var(--surface); }
+.looks h2 { text-wrap: balance; }
+.looks .desk { position: relative; display: grid; margin: 28px 0 0; aspect-ratio: 1512 / 949; border-radius: 24px; background: url(images/fond-bureau.png) center / cover; image-rendering: pixelated; padding: 3.97% 5.03%; overflow: hidden; align-items: center; }
+.looks .desk img { grid-area: 1 / 1; width: 100%; height: auto; border-radius: 1.1% / 1.8%; image-rendering: auto; box-shadow: 0 0 0 1px rgba(0, 12, 48, .28), 0 28px 60px -18px rgba(0, 8, 32, .7); }
+.looks .desk.ready img { opacity: 0; transition: opacity .45s var(--ease); }
+.looks .desk.ready img.on { opacity: 1; }
+.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; margin-top: 40px; }
+.pick { position: relative; display: inline-flex; padding: 4px; border-radius: 999px; background: var(--ground); isolation: isolate; }
+.pick button { padding: 11px 20px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 600 16px/1.1 'Bricolage', ui-sans-serif, system-ui, sans-serif; white-space: nowrap; cursor: pointer; transition: color .32s var(--ease); }
+.pick button:hover { color: var(--ink); }
+.pick button[aria-pressed="true"] { color: var(--ground); }
+.pick button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pick > i { position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 0; width: var(--kw, 0); translate: var(--kx, 0) 0; border-radius: 999px; background: var(--ink); transition: translate .4s var(--ease), width .4s var(--ease); }
+.looks .with { margin: 56px 0 0; }
+.looks .points { margin-top: 18px; text-align: left; }
+.looks .points li { background: var(--ground); }
+.looks .points .ic { background: var(--surface); }
+
 /* Écrans étroits */
 @media (max-width: 980px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
@@ -165,6 +185,15 @@ footer .credits { margin-left: auto; font-size: 13px; }
   .stage { padding: 36px 3% 20px; border-radius: 24px; }
   .arc-move { grid-template-columns: 1fr; padding: 24px 16px; border-radius: 24px; }
   .arc-arrow { justify-self: center; transform: rotate(90deg); }
+  .picks { margin-top: 32px; }
+  .pick button { padding: 11px 13px; font-size: 15px; }
+  .looks .desk { margin-inline: -12px; border-radius: 16px; }
   footer .credits { margin-left: 0; }
+}
+@media (max-width: 370px) {
+  .pick button { padding: 11px 9px; font-size: 14px; }
+  .top { gap: 8px; padding-inline: 12px; }
+  .top nav, .brand { gap: 6px; }
+  .top .pill.small { gap: 6px; padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

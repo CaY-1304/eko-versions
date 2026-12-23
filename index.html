@@ -67,6 +67,7 @@
   </script>
   <script src="animations.js" defer></script>
   <script src="fin.js" defer></script>
+  <script src="habillage.js" defer></script>
 </head>
 <body>
   <!-- Page d'accueil d'Eko : un seul fichier, sans outil de suivi ni police chargée ailleurs.
@@ -170,7 +171,7 @@
         <ol class="seq-steps">
           <li data-step="0"><i class="ic" style="--i: url(icones/clock.svg)"></i><div><b>Elles arrivent à l'heure</b><span>Donne une heure à une scène : à 9 h, Travail s'ouvre ; à 19 h, Détente. Le dock annonce la prochaine.</span></div></li>
           <li data-step="1"><i class="ic" style="--i: url(icones/layer-group.svg)"></i><div><b>Cmd+K pour changer</b><span>Les scènes en grandes cartes, avec leurs vraies apps. Flèches, Entrée, ou un chiffre pour y aller directement.</span></div></li>
-          <li data-step="2"><i class="ic" style="--i: url(icones/bolt.svg)"></i><div><b>Un dock à deux étages</b><span>En bas, la scène et ses apps. Il se pose sur n'importe quel bord et peut se cacher tout seul.</span></div></li>
+          <li data-step="2"><i class="ic" style="--i: url(icones/bolt.svg)"></i><div><b>Un dock à deux étages</b><span>En bas, la scène et ses apps. Il peut se cacher tout seul. Tu préfères une barre en haut ou sur le côté ? C'est dans les Réglages.</span></div></li>
         </ol>
       </div>
     </section>
@@ -180,7 +181,7 @@
       <div class="intro">
         <p class="eyebrow">Espaces</p>
         <h2>Le même site, deux comptes. Ils ne se croisent pas.</h2>
-        <p>Chaque scène appartient à un espace. Ton compte Google pro vit dans Pro, ton compte perso dans Perso : ouverts en même temps, sans jamais te déconnecter. Et chaque espace a son habillage : passer d'une scène Pro à une scène Perso fait basculer Eko du clair au sombre.</p>
+        <p>Chaque scène appartient à un espace. Ton compte Google pro vit dans Pro, ton compte perso dans Perso : ouverts en même temps, sans jamais te déconnecter. Et chaque espace a son thème : passer d'une scène Pro à une scène Perso fait basculer Eko du clair au sombre.</p>
       </div>
       <figure class="stage"><img src="images/cartes-sombre.webp" width="2200" height="701" alt="Les mêmes cartes vues depuis la scène Détente, de l'espace Perso : le dock est passé en sombre." loading="lazy"></figure>
     </section>
@@ -253,14 +254,31 @@
       </ul>
     </section>
 
+    <!-- Habillage : les deux habillages et les trois barres, à essayer (habillage.js). Pas sur les pages Windows, dont la
+         version n'a pas encore Verre (site-windows.js retire la section). -->
+    <section class="closer looks" id="habillage">
+      <div class="intro">
+        <p class="eyebrow">Habillage</p>
+        <h2>Choisis ta barre, et ce qu'on voit derrière.</h2>
+        <p>Eko a deux habillages. Bascule, celui de départ : des pastilles pleines, l'heure en gros pixels, un thème par espace. Et Verre, arrivé le 22 décembre avec la version 0.5.19 : des barres plus petites, et ton fond d'écran qui passe au travers. Dans les deux, la barre se met en haut, sur le côté ou en bas.</p>
+      </div>
+      <figure class="desk"><img src="images/habillage-verre-haut.webp" width="2000" height="1221" alt="Eko en Verre, barre du haut : Figma à gauche, Notion à droite." loading="lazy"></figure>
+      <p class="eyebrow with">Avec Verre</p>
+      <ul class="points">
+        <li><i class="ic" style="--i: url(icones/user-group.svg)"></i><div><b>Une couleur par compte</b><span>Le nom de la scène est bleu dans Pro, orange dans Perso. Ces couleurs se changent dans les Réglages.</span></div></li>
+        <li><i class="ic" style="--i: url(icones/magnifying-glass.svg)"></i><div><b>Tab change de compte</b><span>La recherche montre avec quel compte la page va s'ouvrir. Tab passe à l'autre, puis à une page privée.</span></div></li>
+        <li><i class="ic" style="--i: url(icones/moon.svg)"></i><div><b>Clair ou sombre, comme ton Mac</b><span>Ton Mac passe en sombre le soir ? Eko aussi. Ou tu choisis l'un des deux, et il n'en bouge plus.</span></div></li>
+      </ul>
+    </section>
+
     <!-- Réglages -->
     <section class="closer" id="reglages">
       <div class="intro">
         <p class="eyebrow">Réglages</p>
         <h2>À ton goût, espace par espace.</h2>
-        <p>Six thèmes, huit couleurs d'accent, sept polices (ou celles de ton Mac), la taille du texte. La place du dock, ses masquages, la sensibilité des gestes, le moteur de recherche, le français ou l'anglais. Chaque changement s'applique tout de suite, sans bouton « Enregistrer ».</p>
+        <p>Six thèmes, huit couleurs d'accent, sept polices (ou celles de ton Mac), la taille du texte. La place de la barre, ses masquages, la sensibilité des gestes, le moteur de recherche, le français ou l'anglais. Chaque changement s'applique tout de suite, sans bouton « Enregistrer ».</p>
       </div>
-      <figure class="window"><img src="images/reglages-bascule-clair.webp" width="2000" height="1250" alt="Les réglages d'Eko, section Apparence : un aperçu, puis six thèmes (Bascule clair, Bascule sombre, Papier, Sauge, Graphite, Encre)." loading="lazy"></figure>
+      <figure class="window"><img src="images/reglages-bascule-clair.webp" width="2000" height="1250" alt="Les réglages d'Eko, section Apparence : l'habillage, un aperçu, puis six thèmes (Bascule clair, Bascule sombre, Papier, Sauge, Graphite, Encre)." loading="lazy"></figure>
     </section>
 
     <!-- Installer -->

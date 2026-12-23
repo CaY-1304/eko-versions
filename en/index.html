@@ -64,6 +64,7 @@
   </script>
   <script src="../animations.js" defer></script>
   <script src="../fin.js" defer></script>
+  <script src="../habillage.js" defer></script>
 </head>
 <body>
   <!-- Page d'accueil d'Eko, en anglais : la jumelle de ../index.html (mêmes sections, mêmes identifiants, mêmes
@@ -166,7 +167,7 @@
         <ol class="seq-steps">
           <li data-step="0"><i class="ic" style="--i: url(../icones/clock.svg)"></i><div><b>They show up on time</b><span>Give a scene a time: at 9:00, Work opens; at 19:00, Downtime. The dock tells you which one is next.</span></div></li>
           <li data-step="1"><i class="ic" style="--i: url(../icones/layer-group.svg)"></i><div><b>Cmd+K to switch</b><span>Your scenes as big cards, with their real apps. Arrow keys, Return, or a number to jump straight there.</span></div></li>
-          <li data-step="2"><i class="ic" style="--i: url(../icones/bolt.svg)"></i><div><b>A two-level dock</b><span>The scene, and below it its apps. It sits on any edge of the screen and can hide itself.</span></div></li>
+          <li data-step="2"><i class="ic" style="--i: url(../icones/bolt.svg)"></i><div><b>A two-level dock</b><span>The scene, and below it its apps. It can hide itself. Rather have a top bar or a sidebar? That's in Settings.</span></div></li>
         </ol>
       </div>
     </section>
@@ -176,7 +177,7 @@
       <div class="intro">
         <p class="eyebrow">Spaces</p>
         <h2>Same site, two accounts. They never cross.</h2>
-        <p>Every scene belongs to a space. Your work Google account lives in Pro, your personal one in Personal: both signed in at once, no more logging out and back in. And each space has its own look: going from a Pro scene to a Personal one switches Eko from light to dark.</p>
+        <p>Every scene belongs to a space. Your work Google account lives in Pro, your personal one in Personal: both signed in at once, no more logging out and back in. And each space has its own theme: going from a Pro scene to a Personal one switches Eko from light to dark.</p>
       </div>
       <figure class="stage"><img src="../images/en/cartes-sombre.webp" width="2200" height="701" alt="The same cards seen from the Downtime scene, in the Personal space: the dock has turned dark." loading="lazy"></figure>
     </section>
@@ -249,14 +250,31 @@
       </ul>
     </section>
 
+    <!-- Habillage : les deux habillages et les trois barres, à essayer (habillage.js). Pas sur les pages Windows, dont la
+         version n'a pas encore Verre (site-windows.js retire la section). -->
+    <section class="closer looks" id="habillage">
+      <div class="intro">
+        <p class="eyebrow">Look</p>
+        <h2>Pick your bar, and what shows through it.</h2>
+        <p>Eko comes in two looks. Bascule, the one you start with: solid pills, a big pixel clock, a theme for each space. And Glass, added on 22 December with version 0.5.19: smaller bars that let your wallpaper through. In both, the bar goes at the top, on the side or at the bottom.</p>
+      </div>
+      <figure class="desk"><img src="../images/en/habillage-verre-haut.webp" width="2000" height="1221" alt="Eko in Glass, top bar: Figma on the left, Notion on the right." loading="lazy"></figure>
+      <p class="eyebrow with">With Glass</p>
+      <ul class="points">
+        <li><i class="ic" style="--i: url(../icones/user-group.svg)"></i><div><b>One color per account</b><span>The scene's name is blue in Pro, orange in Personal. You can change those colors in Settings.</span></div></li>
+        <li><i class="ic" style="--i: url(../icones/magnifying-glass.svg)"></i><div><b>Tab switches accounts</b><span>Search shows which account will open the page. Tab moves to the other one, then to a private page.</span></div></li>
+        <li><i class="ic" style="--i: url(../icones/moon.svg)"></i><div><b>Light or dark, like your Mac</b><span>Your Mac goes dark in the evening? So does Eko. Or pick one, and it stays that way.</span></div></li>
+      </ul>
+    </section>
+
     <!-- Réglages -->
     <section class="closer" id="reglages">
       <div class="intro">
         <p class="eyebrow">Settings</p>
         <h2>Your way, space by space.</h2>
-        <p>Six themes, eight accent colors, seven fonts (or your Mac's own), text size. Where the dock sits and when it hides, gesture sensitivity, your search engine, English or French. Every change applies right away, no “Save” button.</p>
+        <p>Six themes, eight accent colors, seven fonts (or your Mac's own), text size. Where the bar sits and when it hides, gesture sensitivity, your search engine, English or French. Every change applies right away, no “Save” button.</p>
       </div>
-      <figure class="window"><img src="../images/en/reglages-bascule-clair.webp" width="2000" height="1250" alt="Eko's settings, Appearance section: a preview, then six themes (Bascule light, Bascule dark, Paper, Sage, Graphite, Ink)." loading="lazy"></figure>
+      <figure class="window"><img src="../images/en/reglages-bascule-clair.webp" width="2000" height="1250" alt="Eko's settings, Appearance section: the look, a preview, then six themes (Bascule light, Bascule dark, Paper, Sage, Graphite, Ink)." loading="lazy"></figure>
     </section>
 
     <!-- Installer -->
